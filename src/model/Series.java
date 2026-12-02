@@ -23,6 +23,11 @@ public class Series extends ContentUnit
     return numberOfSeasons;
   }
 
+  public String getNumberOfSeasonsToString()
+  {
+    return numberOfSeasons == 0 ? "No number of seasons is added" : Integer.toString(numberOfSeasons);
+  }
+
   public void setNumberOfSeasons(int numberOfSeasons)
   {
     if(numberOfSeasons < 0)
@@ -33,7 +38,7 @@ public class Series extends ContentUnit
   @Override
   public String toString()
   {
-    return super.toString() + "\nType: " + getType() + "\nNumber of seasons: " + (numberOfSeasons == 0 ? "is not added" : numberOfSeasons);
+    return super.toString() + "\nType: " + getType() + "\nNumber of seasons: " + getNumberOfSeasonsToString();
   }
 
   public String getType()

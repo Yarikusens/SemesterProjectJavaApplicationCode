@@ -15,11 +15,17 @@ public class Film extends ContentUnit
   public Film(String title)
   {
     super(title);
+    setLength(null);
   }
 
   public Time getLength()
   {
     return length;
+  }
+
+  public String getLengthToString()
+  {
+    return length == null ? "No length is added" : length.toString();
   }
 
   public void setLength(Time length)
@@ -29,7 +35,7 @@ public class Film extends ContentUnit
 
   public String toString()
   {
-    return super.toString() + "\nType: " + getType() + "\nLength: " + length.toString();
+    return super.toString() + "\nType: " + getType() + "\nLength: " + getLengthToString();
   }
 
   public String getType()

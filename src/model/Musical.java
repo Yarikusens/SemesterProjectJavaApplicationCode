@@ -17,6 +17,8 @@ public class Musical extends ContentUnit
   public Musical(String title)
   {
     super(title);
+    setLength(null);
+    setBestSongTitle(null);
   }
 
   public String getBestSongTitle()
@@ -27,6 +29,11 @@ public class Musical extends ContentUnit
   public Time getLength()
   {
     return length;
+  }
+
+  public String getLengthToString()
+  {
+    return length == null ? "No length is added" : length.toString();
   }
 
   public void setBestSongTitle(String bestSongTitle)
@@ -43,7 +50,7 @@ public class Musical extends ContentUnit
 
   public String toString()
   {
-    return super.toString() + "\nType: " + getType() + "\nLength: " + length.toString() + "\nBest song title: " + bestSongTitle;
+    return super.toString() + "\nType: " + getType() + "\nLength: " + getLengthToString() + "\nBest song title: " + bestSongTitle;
   }
 
   public String getType()

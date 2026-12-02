@@ -15,12 +15,17 @@ public class Book extends ContentUnit
   public Book(String title)
   {
     super(title);
-    numberOfPages = -1;
+    setNumberOfPages(0);
   }
 
   public int getNumberOfPages()
   {
     return numberOfPages;
+  }
+
+  public String getNumberOfPagesToString()
+  {
+    return numberOfPages == 0 ? "No number of pages is added" : Integer.toString(numberOfPages);
   }
 
   public void setNumberOfPages(int numberOfPages)
@@ -33,7 +38,7 @@ public class Book extends ContentUnit
   @Override
   public String toString()
   {
-    return super.toString() + "\nType: " + getType() + "\nNumber of pages: " + (numberOfPages == 0 ? "is not added" : numberOfPages);
+    return super.toString() + "\nType: " + getType() + "\nNumber of pages: " + getNumberOfPagesToString();
   }
 
   public String getType()
