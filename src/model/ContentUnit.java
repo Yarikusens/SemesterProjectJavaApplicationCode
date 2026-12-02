@@ -1,5 +1,7 @@
 package model;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 
 public abstract class ContentUnit {
@@ -7,12 +9,14 @@ public abstract class ContentUnit {
   private String author;
   private Date productionDate;
   private ArrayList<Genre> genres;
+  private ArrayList<Integer> ratings;
 
   public ContentUnit(String title, String author, Date productionDate, ArrayList<Genre> genres){
     setTitle(title);
     setAuthor(author);
     setProductionDate(productionDate);
     setGenres(genres);
+    ratings = new ArrayList<Integer>();
   }
 
   public ContentUnit(String title){
@@ -38,6 +42,16 @@ public abstract class ContentUnit {
     return genres;
   }
 
+  public double getAverageRating()
+  {
+    int ratingSum = 0;
+    for (int rating : ratings)
+    {
+      ratingSum += rating;
+    }
+    return BigDecimal.valueOf((double)ratingSum / ratings.size()).setScale(2, RoundingMode.HALF_UP).doubleValue(); // rounds to two decimal places
+  }
+
   public void setTitle(String title){
     if (title == null || title.isBlank())
       throw new IllegalArgumentException("Title cannot be null or blank! ");
@@ -60,6 +74,18 @@ public abstract class ContentUnit {
 
   public void setProductionDate(Date productionDate){
     this.productionDate = productionDate;
+  }
+
+  public void addRating(int rating)
+  {
+    if(rating < 1 || rating > 10)
+      throw new IllegalArgumentException("Rating cannot be below 1 or above 10!");
+    ratings.add(rating);
+  }
+
+  public void removeRating(int rating)
+  {
+    ratings.remove(Integer.valueOf(rating)); // removes one rating with the same value, but not a rating on position with its value
   }
 
   public void editContentUnit(ContentUnit newVersion){
