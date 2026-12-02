@@ -44,12 +44,36 @@ public abstract class ContentUnit {
 
   public double getAverageRating()
   {
+    if (ratings.isEmpty())
+      return 0;
     int ratingSum = 0;
     for (int rating : ratings)
     {
       ratingSum += rating;
     }
     return BigDecimal.valueOf((double)ratingSum / ratings.size()).setScale(2, RoundingMode.HALF_UP).doubleValue(); // rounds to two decimal places
+  }
+
+  public String getAverageRatingToString(){
+    if (ratings == null || ratings.isEmpty())
+      return "Not rated yet ";
+    return Double.toString(getAverageRating());
+  }
+
+  public String getProductionDateToString()
+  {
+    return productionDate == null ? "No production date is added" : productionDate.toString();
+  }
+
+  public String getGenresToString()
+  {
+    if (genres == null || genres.isEmpty())
+      return "No genres added";
+    StringBuilder result = new StringBuilder();
+    for (Genre genre : genres) {
+      result.append("\n - ").append(genre.getLabel());
+    }
+    return result.toString();
   }
 
   public void setTitle(String title){
@@ -102,11 +126,7 @@ public abstract class ContentUnit {
 
   @Override
   public String toString(){
-    String string = "Title: " + title + "\nAuthor: " + author + "\nProduction Date" + "\nGenres: ";
-    for (Genre genre : genres) {
-      string = string + "\n - " + genre.getLabel();
-    }
-    return string;
+    return ("Title: " + title + "\nAuthor: " + author + "\nProduction Date: " + getProductionDateToString() + "\nGenres: " + getGenresToString() + "\nAverage rating: " + getAverageRating());
   }
 
   public abstract String getType();

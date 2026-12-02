@@ -11,7 +11,9 @@ public enum Genre {
   DRAMA("Drama"),
   CRIME("Crime"),
   ACTION("Action"),
-  DOCUMENTARY("Documentary");
+  DOCUMENTARY("Documentary"),
+  EDUCATIONAL("Educational"),
+  OTHER("Other");
 
   private final String label;
 
