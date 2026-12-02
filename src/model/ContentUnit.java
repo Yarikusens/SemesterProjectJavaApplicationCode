@@ -8,8 +8,18 @@ public abstract class ContentUnit {
   private Date productionDate;
   private ArrayList<Genre> genres;
 
-  public ContentUnit(){
+  public ContentUnit(String title, String author, Date productionDate, ArrayList<Genre> genres){
+    setTitle(title);
+    setAuthor(author);
+    setProductionDate(productionDate);
+    setGenres(genres);
+  }
 
+  public ContentUnit(String title){
+    setTitle(title);
+    setAuthor(null);
+    setProductionDate(null);
+    setGenres(null);
   }
 
   public String getTitle(){
@@ -35,14 +45,12 @@ public abstract class ContentUnit {
   }
 
   public void setAuthor(String author){
-    if (author == null || author.isBlank())
-      throw new IllegalArgumentException("Author cannot be null or blank! ");
     this.author = author;
+    if (author == null || author.isBlank())
+      this.author = "No author added";
   }
 
   public void setGenres(ArrayList<Genre> gen){
-    if (genres.isEmpty())
-      throw new IllegalArgumentException("You have to add a genre! ");
     this.genres = new ArrayList<Genre>();
 
     for (int i = 0; i < gen.size(); i++){
@@ -51,8 +59,6 @@ public abstract class ContentUnit {
   }
 
   public void setProductionDate(Date productionDate){
-    if (productionDate == null)
-      throw new IllegalArgumentException("Date cannot be nothing! ");
     this.productionDate = productionDate;
   }
 
