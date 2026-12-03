@@ -1,3 +1,6 @@
+import model.ContentUnit;
+import model.Date;
+
 public class Record extends Date
 {
   private String review;
