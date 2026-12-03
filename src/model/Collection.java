@@ -1,5 +1,5 @@
-import model.ContentUnit;
-import model.Friend;
+package model;
+
 import java.util.ArrayList;
 public class Collection
 {
