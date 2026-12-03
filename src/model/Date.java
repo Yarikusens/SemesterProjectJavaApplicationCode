@@ -57,6 +57,7 @@ public class Date
     return year;
   }
 
+  @Override
   public String toString()
   {
     return String.format("%02d.%02d.%d", day, month, year);

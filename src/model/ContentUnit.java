@@ -24,6 +24,7 @@ public abstract class ContentUnit {
     setAuthor(null);
     setProductionDate(null);
     setGenres(null);
+    ratings = new ArrayList<Integer>();
   }
 
   public String getTitle(){
@@ -38,31 +39,13 @@ public abstract class ContentUnit {
     return productionDate;
   }
 
-  public ArrayList<Genre> getGenres(){
-    return genres;
-  }
-
-  public double getAverageRating()
-  {
-    if (ratings.isEmpty())
-      return 0;
-    int ratingSum = 0;
-    for (int rating : ratings)
-    {
-      ratingSum += rating;
-    }
-    return BigDecimal.valueOf((double)ratingSum / ratings.size()).setScale(2, RoundingMode.HALF_UP).doubleValue(); // rounds to two decimal places
-  }
-
-  public String getAverageRatingToString(){
-    if (ratings == null || ratings.isEmpty())
-      return "Not rated yet ";
-    return Double.toString(getAverageRating());
-  }
-
   public String getProductionDateToString()
   {
     return productionDate == null ? "No production date is added" : productionDate.toString();
+  }
+
+  public ArrayList<Genre> getGenres(){
+    return genres;
   }
 
   public String getGenresToString()
@@ -74,6 +57,24 @@ public abstract class ContentUnit {
       result.append("\n - ").append(genre.getLabel());
     }
     return result.toString();
+  }
+
+  public double getAverageRating()
+  {
+    if (ratings.isEmpty())
+      return 0;
+    int ratingSum = 0;
+    for (int rating : ratings)
+    {
+      ratingSum += rating;
+    }
+    return BigDecimal.valueOf((double)ratingSum / ratings.size()).setScale(1, RoundingMode.HALF_UP).doubleValue(); // rounds to two decimal places
+  }
+
+  public String getAverageRatingToString(){
+    if (ratings == null || ratings.isEmpty())
+      return "Not rated yet";
+    return Double.toString(getAverageRating());
   }
 
   public void setTitle(String title){
@@ -88,16 +89,14 @@ public abstract class ContentUnit {
       this.author = "No author added";
   }
 
-  public void setGenres(ArrayList<Genre> gen){
-    this.genres = new ArrayList<Genre>();
-
-    for (int i = 0; i < gen.size(); i++){
-      genres.add(gen.get(i));
-    }
-  }
-
   public void setProductionDate(Date productionDate){
     this.productionDate = productionDate;
+  }
+
+  public void setGenres(ArrayList<Genre> genres){
+    this.genres = new ArrayList<Genre>();
+    if(!(genres == null) && !genres.isEmpty())
+      this.genres = new ArrayList<Genre>(genres);
   }
 
   public void addRating(int rating)
@@ -112,9 +111,9 @@ public abstract class ContentUnit {
     ratings.remove(Integer.valueOf(rating)); // removes one rating with the same value, but not a rating on position with its value
   }
 
-  public void editContentUnit(ContentUnit newVersion){
-    //I dont think this method should be here, but in content unit list?
-  }
+  public abstract void edit(ContentUnit newVersion);
+
+  public abstract String getType();
 
   @Override
   public boolean equals(Object obj){
@@ -126,9 +125,6 @@ public abstract class ContentUnit {
 
   @Override
   public String toString(){
-    return ("Title: " + title + "\nAuthor: " + author + "\nProduction Date: " + getProductionDateToString() + "\nGenres: " + getGenresToString() + "\nAverage rating: " + getAverageRating());
+    return ("Title: " + title + "\nAuthor: " + author + "\nProduction Date: " + getProductionDateToString() + "\nGenres: " + getGenresToString() + "\nAverage rating: " + getAverageRatingToString());
   }
-
-  public abstract String getType();
-
 }

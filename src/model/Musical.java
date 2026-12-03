@@ -48,13 +48,29 @@ public class Musical extends ContentUnit
     this.length = length;
   }
 
+  @Override
   public String toString()
   {
     return super.toString() + "\nType: " + getType() + "\nLength: " + getLengthToString() + "\nBest song title: " + bestSongTitle;
   }
 
+  @Override
   public String getType()
   {
     return "Musical";
+  }
+
+  @Override
+  public void edit(ContentUnit newVersion)
+  {
+    if (newVersion == null)
+      throw new IllegalArgumentException("NewVersion cannot be null!");
+
+    setTitle(newVersion.getTitle());
+    setAuthor(newVersion.getAuthor());
+    setProductionDate(newVersion.getProductionDate());
+    setGenres(newVersion.getGenres());
+    setLength(((Musical)newVersion).getLength());
+    setBestSongTitle(((Musical)newVersion).getBestSongTitle());
   }
 }

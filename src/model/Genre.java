@@ -13,6 +13,8 @@ public enum Genre {
   ACTION("Action"),
   DOCUMENTARY("Documentary"),
   EDUCATIONAL("Educational"),
+  SELF_HELP("Self-help"),
+  NON_FICTION("Non-fiction"),
   OTHER("Other");
 
   private final String label;

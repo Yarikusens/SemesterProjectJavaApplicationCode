@@ -33,13 +33,28 @@ public class Film extends ContentUnit
     this.length = length;
   }
 
+  @Override
   public String toString()
   {
     return super.toString() + "\nType: " + getType() + "\nLength: " + getLengthToString();
   }
 
+  @Override
   public String getType()
   {
     return "Film";
+  }
+
+  @Override
+  public void edit(ContentUnit newVersion)
+  {
+    if (newVersion == null)
+      throw new IllegalArgumentException("NewVersion cannot be null!");
+
+    setTitle(newVersion.getTitle());
+    setAuthor(newVersion.getAuthor());
+    setProductionDate(newVersion.getProductionDate());
+    setGenres(newVersion.getGenres());
+    setLength(((Film)newVersion).getLength());
   }
 }

@@ -20,7 +20,18 @@ class TimeTest
     assertDoesNotThrow(()-> new Time(59, 59, 59));
   }
 
+  @Test void constructorsTest()
+  {
+    Time time1 = new Time(3723);
+    assertEquals(1, time1.getHours());
+    assertEquals(2, time1.getMinutes());
+    assertEquals(3, time1.getSeconds());
+    assertEquals(3723, time1.getTotalSeconds());
 
-
-
+    time1 = new Time(1, 2, 3);
+    assertEquals(1, time1.getHours());
+    assertEquals(2, time1.getMinutes());
+    assertEquals(3, time1.getSeconds());
+    assertEquals(3723, time1.getTotalSeconds());
+  }
 }

@@ -41,8 +41,22 @@ public class Book extends ContentUnit
     return super.toString() + "\nType: " + getType() + "\nNumber of pages: " + getNumberOfPagesToString();
   }
 
+  @Override
   public String getType()
   {
     return "Book";
+  }
+
+  @Override
+  public void edit(ContentUnit newVersion)
+  {
+    if (newVersion == null)
+      throw new IllegalArgumentException("NewVersion cannot be null!");
+
+    setTitle(newVersion.getTitle());
+    setAuthor(newVersion.getAuthor());
+    setProductionDate(newVersion.getProductionDate());
+    setGenres(newVersion.getGenres());
+    setNumberOfPages(((Book)newVersion).getNumberOfPages());
   }
 }

@@ -41,8 +41,22 @@ public class Series extends ContentUnit
     return super.toString() + "\nType: " + getType() + "\nNumber of seasons: " + getNumberOfSeasonsToString();
   }
 
+  @Override
   public String getType()
   {
     return "Series";
+  }
+
+  @Override
+  public void edit(ContentUnit newVersion)
+  {
+    if (newVersion == null)
+      throw new IllegalArgumentException("NewVersion cannot be null!");
+
+    setTitle(newVersion.getTitle());
+    setAuthor(newVersion.getAuthor());
+    setProductionDate(newVersion.getProductionDate());
+    setGenres(newVersion.getGenres());
+    setNumberOfSeasons(((Series)newVersion).getNumberOfSeasons());
   }
 }
