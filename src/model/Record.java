@@ -1,16 +1,13 @@
-import model.ContentUnit;
-import model.Date;
+package model;
 
-public class Record extends Date
+public class Record
 {
   private String review;
   private int rating;
   private Date watchDate;
   private ContentUnit contentUnit;
 
-
-  public Record(int day, int month ,int year, String review, int rating, Date watchDate ,ContentUnit contentUnit){
-    super( day, month, year);
+  public Record(String review, int rating, Date watchDate, ContentUnit contentUnit){
     setReview(review);
     setRating(rating);
     setWatchDate(watchDate);
@@ -24,7 +21,7 @@ public class Record extends Date
 
   public void setReview(String review)
   {
-    if(review==null||review.isBlank())
+    if(review == null || review.isBlank())
     {
       throw new IllegalArgumentException("review cannot be null or blank");
     }
@@ -38,7 +35,7 @@ public class Record extends Date
 
   public void setRating(int rating)
   {
-    if (rating<0 || rating >10)
+    if (rating < 0 || rating > 10)
     {
       throw new IllegalArgumentException("Cant be lower than 0 or higher than 10");
     }

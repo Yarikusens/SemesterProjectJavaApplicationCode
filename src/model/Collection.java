@@ -3,13 +3,13 @@ package model;
 import java.util.ArrayList;
 public class Collection
 {
-  private ArrayList<Friend>allFriends= new ArrayList<>();
-  private ArrayList<ContentUnit>allContentUnits= new ArrayList<>();
+  private ArrayList<Friend> allFriends;
+  private ArrayList<ContentUnit> allContentUnits;
 
-  public Collection(ArrayList<Friend> allFriends, ArrayList<ContentUnit>allContentUnits)
+  public Collection()
   {
-    this.allFriends = allFriends;
-    this.allContentUnits= allContentUnits;
+    this.allFriends = new ArrayList<Friend>();
+    this.allContentUnits = new ArrayList<ContentUnit>();
   }
 
   public ArrayList<Friend> getAllFriends()
