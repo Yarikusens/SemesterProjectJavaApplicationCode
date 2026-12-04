@@ -25,7 +25,7 @@ public class Series extends ContentUnit
 
   public String getNumberOfSeasonsToString()
   {
-    return numberOfSeasons == 0 ? "No number of seasons is added" : Integer.toString(numberOfSeasons);
+    return numberOfSeasons == 0 ? "Unknown" : Integer.toString(numberOfSeasons);
   }
 
   public void setNumberOfSeasons(int numberOfSeasons)

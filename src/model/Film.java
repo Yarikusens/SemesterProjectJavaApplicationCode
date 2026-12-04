@@ -25,7 +25,7 @@ public class Film extends ContentUnit
 
   public String getLengthToString()
   {
-    return length == null ? "No length is added" : length.toString();
+    return length == null ? "Unknown" : length.toString();
   }
 
   public void setLength(Time length)

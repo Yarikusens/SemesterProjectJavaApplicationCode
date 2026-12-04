@@ -7,7 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ContentUnitListTest
+class ContentUnitTest
 {
   @Test void setTitleTest()
   {
@@ -25,17 +25,18 @@ class ContentUnitListTest
     assertDoesNotThrow(() -> unit1.setAuthor("James Clear"));
     assertEquals("James Clear", unit1.getAuthor());
     assertDoesNotThrow(() -> unit1.setAuthor(null));
-    assertEquals("No author added", unit1.getAuthor());
+    assertEquals("Unknown", unit1.getAuthor());
     assertDoesNotThrow(() -> unit1.setAuthor(""));
-    assertEquals("No author added", unit1.getAuthor());
+    assertEquals("Unknown", unit1.getAuthor());
     assertDoesNotThrow(() -> unit1.setAuthor(" "));
-    assertEquals("No author added", unit1.getAuthor());
+    assertEquals("Unknown", unit1.getAuthor());
   }
 
   @Test void setGenresTest()
   {
     ContentUnit unit1 = new Book("Atomic Habits");
-    assertDoesNotThrow(() -> unit1.setGenres(new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION))));
+    assertDoesNotThrow(() -> unit1.setGenres(new ArrayList<Genre>(
+        List.of(Genre.SELF_HELP, Genre.NON_FICTION))));
     assertEquals(new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), unit1.getGenres());
     assertDoesNotThrow(() -> unit1.setGenres(null));
     assertEquals(new ArrayList<Genre>(), unit1.getGenres());
@@ -81,15 +82,15 @@ class ContentUnitListTest
     assertEquals("Atomic Habits", unit1.getTitle());
     assertEquals("James Clear", unit1.getAuthor());
     assertEquals("16.10.2018", unit1.getProductionDateToString());
-    assertEquals("\n - Self-help\n" + " - Non-fiction", unit1.getGenresToString());
+    assertEquals("Self-help, Non-fiction", unit1.getGenresToString());
     assertEquals("Book", unit1.getType());
     assertEquals(0, unit1.getAverageRating());
 
     unit1 = new Book("Atomic Habits");
     assertEquals("Atomic Habits", unit1.getTitle());
-    assertEquals("No author added", unit1.getAuthor());
-    assertEquals("No production date is added", unit1.getProductionDateToString());
-    assertEquals("No genres added", unit1.getGenresToString());
+    assertEquals("Unknown", unit1.getAuthor());
+    assertEquals("Unknown", unit1.getProductionDateToString());
+    assertEquals("Unknown", unit1.getGenresToString());
     assertEquals("Book", unit1.getType());
     assertEquals(0, unit1.getAverageRating());
   }

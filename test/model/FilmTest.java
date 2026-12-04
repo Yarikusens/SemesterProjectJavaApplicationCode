@@ -27,7 +27,7 @@ class FilmTest
     assertDoesNotThrow(() -> film1.setLength(new Time(2, 21, 0)));
     assertEquals("02:21", film1.getLengthToString());
     assertDoesNotThrow(() -> film1.setLength(null));
-    assertEquals("No length is added", film1.getLengthToString());
+    assertEquals("Unknown", film1.getLengthToString());
   }
 
   @Test void toStringTest(){
@@ -35,15 +35,15 @@ class FilmTest
         new ArrayList<Genre>(List.of(Genre.SCI_FI, Genre.ADVENTURE, Genre.DRAMA)),
         new Time(2, 21, 0));
     assertEquals("Title: Martian\n" + "Author: Ridley Scott\n"
-        + "Production Date: 02.10.2015\n" + "Genres: \n" + " - Sci-fi\n"
-        + " - Adventure\n" + " - Drama\n" + "Average rating: Not rated yet\n" + "Type: Film\n"
+        + "Production Date: 02.10.2015\n" + "Genres: Sci-fi, Adventure, Drama\n"
+        + "Average rating: Not rated yet\n" + "Type: Film\n"
         + "Length: 02:21", film1.toString());
 
     film1 = new Film("Martian");
-    assertEquals("Title: Martian\n" + "Author: No author added\n"
-        + "Production Date: No production date is added\n" + "Genres: No genres added\n"
+    assertEquals("Title: Martian\n" + "Author: Unknown\n"
+        + "Production Date: Unknown\n" + "Genres: Unknown\n"
         + "Average rating: Not rated yet\n" + "Type: Film\n"
-        + "Length: No length is added", film1.toString());
+        + "Length: Unknown", film1.toString());
   }
 
   @Test void editTest()
@@ -63,7 +63,7 @@ class FilmTest
     assertEquals("Martian", film1.getTitle());
     assertEquals("Ridley Scott", film1.getAuthor());
     assertEquals("02.10.2015", film1.getProductionDateToString());
-    assertEquals("\n" + " - Sci-fi\n" + " - Adventure\n" + " - Drama", film1.getGenresToString());
+    assertEquals("Sci-fi, Adventure, Drama", film1.getGenresToString());
     assertEquals("02:21:38", film1.getLengthToString());
     assertEquals(5.5, film1.getAverageRating());
   }
