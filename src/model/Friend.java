@@ -6,12 +6,12 @@ import java.util.ArrayList;
 public class Friend
 {
   private String username;
-  private ArrayList<Record> record = new ArrayList<>();
+  private ArrayList<Record> records;
 
-  public Friend(String username, ArrayList<Record> record)
+  public Friend(String username)
   {
     setUsername(username);
-    this.record = record;
+    this.records = new ArrayList<Record>();
   }
 
   public String getUsername()
@@ -30,16 +30,23 @@ public class Friend
 
   public ArrayList<Record> getRecord()
   {
-    return record;
+    return records;
   }
 
-  public void addRecord(Record records)
+  public void addRecord(Record record)
   {
-    record.add(records);
+    if(record==null){
+      throw new IllegalArgumentException("Record cannot be null!");
+    }
+    records.add(record);
   }
 
-  public void removeRecord(Record records){
-    record.remove(records);
+  public void removeRecord(Record record)
+  {
+    if(record==null){
+      throw new IllegalArgumentException("Record cannot be null!");
+    }
+    records.remove(record);
   }
 
   public void editFriend(Friend newVersion){

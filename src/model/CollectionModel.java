@@ -6,11 +6,11 @@ public interface CollectionModel
 
   void registerContentUnit(ContentUnit contentUnit);
 
-  void registerRecordToAFriend(Record record);
+  void registerRecordToAFriend(Record record, Friend friend);
 
   void editFriend(Friend oldVersion, Friend newVersion);
 
-  void editContentUnit(Record oldVersion, Record newVersion);
+  void editContentUnit(ContentUnit oldVersion, ContentUnit newVersion);
 
   void editRecord(Record oldVersion, Record newVersion);
 
@@ -18,7 +18,7 @@ public interface CollectionModel
 
   void removeContentUnit(ContentUnit contentUnit);
 
-  void removeRecord(Record record);
+  void removeRecord(Record record, Friend friend);
 
   Collection getCollection();
 }

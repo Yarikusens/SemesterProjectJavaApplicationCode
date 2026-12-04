@@ -3,21 +3,21 @@ package model;
 import java.util.ArrayList;
 public class Collection
 {
-  private ArrayList<Friend> allFriends;
-  private ArrayList<ContentUnit> allContentUnits;
+  private FriendList allFriends;
+  private ContentUnitList allContentUnits;
 
   public Collection()
   {
-    this.allFriends = new ArrayList<Friend>();
-    this.allContentUnits = new ArrayList<ContentUnit>();
+    this.allFriends = new FriendList();
+    this.allContentUnits = new ContentUnitList();
   }
 
-  public ArrayList<Friend> getAllFriends()
+  public FriendList getAllFriends()
   {
     return allFriends;
   }
 
-  public ArrayList<ContentUnit> getAllContentUnits()
+  public ContentUnitList getAllContentUnits()
   {
     return allContentUnits;
   }

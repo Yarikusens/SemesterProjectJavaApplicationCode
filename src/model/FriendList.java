@@ -1,25 +1,36 @@
+package model;
+
 import model.Friend;
 
 import java.util.ArrayList;
 
 public class FriendList
 {
-  private ArrayList<Friend>friend= new ArrayList<>();
+  private ArrayList<Friend> friends;
 
-  public ArrayList<Friend> FriendList(){
-    return friend;
+  public FriendList()
+  {
+    this.friends= new ArrayList<Friend>();
   }
 
   public ArrayList<Friend> getFriend()
   {
-    return friend;
+    return friends;
   }
 
-  public void addFriend(Friend friends){
-    friend.add(friends);
+  public void addFriend(Friend friend)
+  {
+    if(friend==null){
+      throw new IllegalArgumentException("Friend cannot be null!");
+    }
+    friends.add(friend);
   }
 
-  public void removeFriend(Friend friends){
-    friend.remove(friends);
+  public void removeFriend(Friend friend)
+  {
+    if(friend==null){
+      throw new IllegalArgumentException("Friend cannot be null!");
+    }
+    friends.remove(friend);
   }
 }

@@ -4,73 +4,51 @@ import java.util.ArrayList;
 
 public class CollectionModelManager implements CollectionModel
 {
-  private Friend friend;
-  private ContentUnit contentUnit;
-  private Record record;
   private Collection collection;
 
   public void registerFriend(Friend friend)
   {
-    collection.getAllFriends().add(friend);
+    collection.getAllFriends().addFriend(friend);
   }
 
   public void registerContentUnit(ContentUnit contentUnit)
   {
-    collection.getAllContentUnits().add(contentUnit);
+    collection.getAllContentUnits().addContentUnit(contentUnit);
   }
 
-  public void registerRecordToAFriend(Record record)
+  public void registerRecordToAFriend(Record record, Friend friend)
   {
-    friend.getRecord().add(record);
+    friend.addRecord(record);
   }
 
   public void editFriend(Friend oldVersion, Friend newVersion)
   {
-    ArrayList<Friend> friends= collection.getAllFriends();
-    int index = friends.indexOf(oldVersion);
-    if(index != -1)
-    {
-      friends.set(index, newVersion);
-    }
+    oldVersion.editFriend(newVersion);
   }
 
-  public void editContentUnit(Record oldVersion, Record newVersion)
+  public void editContentUnit(ContentUnit oldVersion, ContentUnit newVersion)
   {
-    ArrayList<Record> records= friend.getRecord();
-    int index = records.indexOf(oldVersion);
-    if(index != -1)
-    {
-      records.set(index, newVersion);
-    }
+    oldVersion.edit(newVersion);
   }
 
   public void editRecord(Record oldVersion, Record newVersion)
   {
-    for(Friend friend: collection.getAllFriends())
-    {
-      ArrayList<Record> records= friend.getRecord();
-      int index = records.indexOf(oldVersion);
-      if(index != -1)
-      {
-        records.set(index, newVersion);
-        return;
-      }
-    }
+    oldVersion.editRecord(newVersion);
   }
 
   public void removeFriend(Friend friend)
   {
-    collection.getAllFriends().remove(friend);
+    collection.getAllFriends().removeFriend(friend);
   }
 
   public void removeContentUnit(ContentUnit contentUnit)
   {
-    collection.getAllContentUnits().remove(contentUnit);
+    collection.getAllContentUnits().removeContentUnit(contentUnit);
   }
 
-  public void removeRecord(Record record)
+  public void removeRecord(Record record, Friend friend)
   {
-    friend.getRecord().remove(record);
+    friend.removeRecord(record);
   }
 
   public Collection getCollection()
