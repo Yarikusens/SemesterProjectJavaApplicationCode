@@ -1,6 +1,7 @@
 package model;
 
 public class Record
+
 {
   private String review;
   private int rating;
@@ -35,7 +36,7 @@ public class Record
 
   public void setRating(int rating)
   {
-    if (rating < 0 || rating > 10)
+    if (rating < 1 || rating > 10)
     {
       throw new IllegalArgumentException("Cant be lower than 0 or higher than 10");
     }
@@ -49,6 +50,9 @@ public class Record
 
   public void setWatchDate(Date watchDate)
   {
+    if(watchDate==null){
+      throw new IllegalArgumentException("WatchDate cannot be null!");
+    }
     this.watchDate = watchDate;
   }
 
@@ -59,6 +63,9 @@ public class Record
 
   public void setContentUnit(ContentUnit contentUnit)
   {
+    if(contentUnit==null){
+      throw new IllegalArgumentException("ContentUnit cannot be null!");
+    }
     this.contentUnit = contentUnit;
   }
 
@@ -74,5 +81,4 @@ public class Record
     setWatchDate(newVersion.getWatchDate());
     setContentUnit(newVersion.getContentUnit());
   }
-
 }
