@@ -33,14 +33,14 @@ public class Musical extends ContentUnit
 
   public String getLengthToString()
   {
-    return length == null ? "No length is added" : length.toString();
+    return length == null ? "Unknown" : length.toString();
   }
 
   public void setBestSongTitle(String bestSongTitle)
   {
     this.bestSongTitle = bestSongTitle;
     if(bestSongTitle == null || bestSongTitle.isBlank())
-      this.bestSongTitle = "No best song title added";
+      this.bestSongTitle = "Unknown";
   }
 
   public void setLength(Time length)

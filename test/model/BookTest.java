@@ -26,22 +26,22 @@ class BookTest {
         new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
     assertEquals("320", book1.getNumberOfPagesToString());
     book1.setNumberOfPages(0);
-    assertEquals("No number of pages is added", book1.getNumberOfPagesToString());
+    assertEquals("Unknown", book1.getNumberOfPagesToString());
   }
 
   @Test void toStringTest(){
     Book book1 = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
         new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
     assertEquals("Title: Atomic Habits\n" + "Author: James Clear\n"
-        + "Production Date: 16.10.2018\n" + "Genres: \n" + " - Self-help\n"
-        + " - Non-fiction\n" + "Average rating: Not rated yet\n" + "Type: Book\n"
+        + "Production Date: 16.10.2018\n" + "Genres: Self-help, Non-fiction\n"
+        + "Average rating: Not rated yet\n" + "Type: Book\n"
         + "Number of pages: 320", book1.toString());
 
     book1 = new Book("Atomic Habits");
-    assertEquals("Title: Atomic Habits\n" + "Author: No author added\n"
-        + "Production Date: No production date is added\n" + "Genres: No genres added\n"
+    assertEquals("Title: Atomic Habits\n" + "Author: Unknown\n"
+        + "Production Date: Unknown\n" + "Genres: Unknown\n"
         + "Average rating: Not rated yet\n" + "Type: Book\n"
-        + "Number of pages: No number of pages is added", book1.toString());
+        + "Number of pages: Unknown", book1.toString());
   }
 
   @Test void editTest()
@@ -60,7 +60,7 @@ class BookTest {
     assertEquals("Atomic Habits", book1.getTitle());
     assertEquals("James Clear", book1.getAuthor());
     assertEquals("16.10.2018", book1.getProductionDateToString());
-    assertEquals("\n" + " - Self-help\n" + " - Non-fiction", book1.getGenresToString());
+    assertEquals("Self-help, Non-fiction", book1.getGenresToString());
     assertEquals(320, book1.getNumberOfPages());
     assertEquals(5.5, book1.getAverageRating());
   }

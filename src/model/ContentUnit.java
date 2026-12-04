@@ -41,7 +41,7 @@ public abstract class ContentUnit {
 
   public String getProductionDateToString()
   {
-    return productionDate == null ? "No production date is added" : productionDate.toString();
+    return productionDate == null ? "Unknown" : productionDate.toString();
   }
 
   public ArrayList<Genre> getGenres(){
@@ -51,10 +51,11 @@ public abstract class ContentUnit {
   public String getGenresToString()
   {
     if (genres == null || genres.isEmpty())
-      return "No genres added";
+      return "Unknown";
     StringBuilder result = new StringBuilder();
-    for (Genre genre : genres) {
-      result.append("\n - ").append(genre.getLabel());
+    result.append(genres.get(0).getLabel());
+    for (int i = 1; i < genres.size(); i++) {
+      result.append(", ").append(genres.get(i).getLabel());
     }
     return result.toString();
   }
@@ -86,7 +87,7 @@ public abstract class ContentUnit {
   public void setAuthor(String author){
     this.author = author;
     if (author == null || author.isBlank())
-      this.author = "No author added";
+      this.author = "Unknown";
   }
 
   public void setProductionDate(Date productionDate){

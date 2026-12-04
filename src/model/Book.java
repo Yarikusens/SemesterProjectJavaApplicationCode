@@ -25,7 +25,7 @@ public class Book extends ContentUnit
 
   public String getNumberOfPagesToString()
   {
-    return numberOfPages == 0 ? "No number of pages is added" : Integer.toString(numberOfPages);
+    return numberOfPages == 0 ? "Unknown" : Integer.toString(numberOfPages);
   }
 
   public void setNumberOfPages(int numberOfPages)
