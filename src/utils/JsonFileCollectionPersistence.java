@@ -2,11 +2,11 @@ package utils;
 
 import model.ContentUnitList;
 import model.FriendList;
-import parser.XmlJsonParser;
 import parser.ParserException;
+import parser.XmlJsonParser;
 
 public class JsonFileCollectionPersistence implements CollectionPersistence {
-  private String fileNameFreinds;
+  private String fileNameFriends;
   private String fileNameContentUnits;
   private XmlJsonParser parser;
 
@@ -18,7 +18,7 @@ public class JsonFileCollectionPersistence implements CollectionPersistence {
 
   @Override public void saveFriendList(FriendList friendList) throws PersistenceException {
     try{
-      parser.toJsonFile(friendList, fileNameFreinds);
+      parser.toJsonFile(friendList, fileNameFriends);
     }
     catch (ParserException e){
       throw new PersistenceException("The data is not saved, something went wrong", e);

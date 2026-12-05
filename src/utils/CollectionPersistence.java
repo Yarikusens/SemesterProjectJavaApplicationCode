@@ -1,12 +1,12 @@
 package utils;
-import model.CollectionModelManager;
 import model.FriendList;
 import model.ContentUnitList;
 
-public interface CollectionPersistance {
+public interface CollectionPersistence
+{
   void saveFriendList(FriendList friends) throws PersistenceException;
-  FriendList loadFriendList();
+  FriendList loadFriendList() throws PersistenceException;
 
   void saveContentUnitList(ContentUnitList contentUnits) throws PersistenceException;
-  ContentUnitList loadContentUnitList();
+  ContentUnitList loadContentUnitList() throws PersistenceException;
 }
