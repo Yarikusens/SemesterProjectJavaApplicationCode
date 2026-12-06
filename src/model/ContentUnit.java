@@ -118,10 +118,12 @@ public abstract class ContentUnit {
 
   @Override
   public boolean equals(Object obj){
-    if (obj == null || obj.getClass() != getClass())
-      return false;
-    ContentUnit other = (ContentUnit) obj;
-    return (title.equals(other.getTitle()) && author.equals(other.getAuthor()) && productionDate.equals(other.getProductionDate()) && genres.equals(other.getGenres()));
+    if (obj instanceof ContentUnit other)
+      return this.title.equals(other.title)
+          && ((this.author == null && other.author == null) || this.author.equals(other.author))
+          && ((this.productionDate == null && other.productionDate == null) || this.productionDate.equals(other.productionDate))
+          &&  this.genres.equals(other.genres);
+    return false;
   }
 
   @Override

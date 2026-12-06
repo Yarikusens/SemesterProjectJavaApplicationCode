@@ -64,4 +64,21 @@ class SeriesTest
     assertEquals(2, series1.getNumberOfSeasons());
     assertEquals(5.5, series1.getAverageRating());
   }
+
+  @Test void equalsTest()
+  {
+    Series series = new Series("Wayne", "Shawn Simmons", new Date(16, 1, 2019),
+        new ArrayList<Genre>(List.of(Genre.COMEDY, Genre.THRILLER, Genre.ADVENTURE)), 2);
+
+    Series seriesEqual = new Series("Wayne", "Shawn Simmons", new Date(16, 1, 2019),
+        new ArrayList<Genre>(List.of(Genre.COMEDY, Genre.THRILLER, Genre.ADVENTURE)), 2);
+
+    Series seriesOtherNumberOfSeasons = new Series("Wayne", "Shawn Simmons", new Date(16, 1, 2019),
+        new ArrayList<Genre>(List.of(Genre.COMEDY, Genre.THRILLER, Genre.ADVENTURE)), 5);
+
+    assertTrue(series.equals(series));
+    assertTrue(series.equals(seriesEqual));
+    assertFalse(series.equals(seriesOtherNumberOfSeasons));
+    assertFalse(series.equals(null));
+  }
 }

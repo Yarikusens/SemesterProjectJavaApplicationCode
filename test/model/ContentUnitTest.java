@@ -94,4 +94,32 @@ class ContentUnitTest
     assertEquals("Book", unit1.getType());
     assertEquals(0, unit1.getAverageRating());
   }
+
+  @Test void equalsTest()
+  {
+    ContentUnit unit = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    ContentUnit unitEqual = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    ContentUnit unitOtherTitle = new Book("Nuclear Rabbits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    ContentUnit unitOtherAuthor = new Book("Atomic Habits", "Habib Nurmagomedov", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    ContentUnit unitOtherDate = new Book("Atomic Habits", "James Clear", new Date(1, 1, 2000),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    ContentUnit unitOtherGenres = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.FANTASY, Genre.ADVENTURE, Genre.CRIME)), 320);
+
+    assertTrue(unit.equals(unitEqual));
+    assertFalse(unit.equals(unitOtherTitle));
+    assertFalse(unit.equals(unitOtherAuthor));
+    assertFalse(unit.equals(unitOtherDate));
+    assertFalse(unit.equals(unitOtherGenres));
+    assertFalse(unit.equals(null));
+  }
 }

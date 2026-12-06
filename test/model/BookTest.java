@@ -64,4 +64,21 @@ class BookTest {
     assertEquals(320, book1.getNumberOfPages());
     assertEquals(5.5, book1.getAverageRating());
   }
+
+  @Test void equalsTest()
+  {
+    Book book = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    Book bookEqual = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 320);
+
+    Book bookOtherNumberOfPages = new Book("Atomic Habits", "James Clear", new Date(16, 10, 2018),
+        new ArrayList<Genre>(List.of(Genre.SELF_HELP, Genre.NON_FICTION)), 100);
+
+    assertTrue(book.equals(book));
+    assertTrue(book.equals(bookEqual));
+    assertFalse(book.equals(bookOtherNumberOfPages));
+    assertFalse(book.equals(null));
+  }
 }

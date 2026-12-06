@@ -112,4 +112,20 @@ class DateTest
     assertEquals(today.getMonth() + 1, Date.now().getMonth());
     assertEquals(today.getYear() + 1900, Date.now().getYear());
   }
+
+  @Test void equalsTest()
+  {
+    Date date = new Date(1, 1, 2000);
+
+    Date dateEqual = new Date(1, 1, 2000);
+    Date dateOtherDay = new Date(2, 1, 2000);
+    Date dateOtherMonth = new Date(1, 2, 2000);
+    Date dateOtherYear = new Date(1, 1, 2001);
+
+    assertTrue(date.equals(dateEqual));
+    assertFalse(date.equals(dateOtherDay));
+    assertFalse(date.equals(dateOtherMonth));
+    assertFalse(date.equals(dateOtherYear));
+    assertFalse(date.equals(null));
+  }
 }

@@ -52,11 +52,18 @@ public class Book extends ContentUnit
   {
     if (newVersion == null)
       throw new IllegalArgumentException("NewVersion cannot be null!");
-
     setTitle(newVersion.getTitle());
     setAuthor(newVersion.getAuthor());
     setProductionDate(newVersion.getProductionDate());
     setGenres(newVersion.getGenres());
     setNumberOfPages(((Book)newVersion).getNumberOfPages());
+  }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Book other)
+      return super.equals(other) && this.numberOfPages == other.numberOfPages;
+    return false;
   }
 }

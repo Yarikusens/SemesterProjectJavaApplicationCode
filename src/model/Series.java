@@ -59,4 +59,12 @@ public class Series extends ContentUnit
     setGenres(newVersion.getGenres());
     setNumberOfSeasons(((Series)newVersion).getNumberOfSeasons());
   }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Series other)
+      return super.equals(other) && this.numberOfSeasons == other.numberOfSeasons;
+    return false;
+  }
 }

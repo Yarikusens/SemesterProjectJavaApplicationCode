@@ -69,7 +69,7 @@ public class Record
     this.contentUnit = contentUnit;
   }
 
-  public void editRecord(Record newVersion)
+  public void edit(Record newVersion)
   {
     if (newVersion == null)
     {
@@ -80,5 +80,15 @@ public class Record
     setRating(newVersion.getRating());
     setWatchDate(newVersion.getWatchDate());
     setContentUnit(newVersion.getContentUnit());
+  }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Record other)
+      return this.review.equals(other.review) && this.rating == other.rating
+          && this.watchDate.equals(other.watchDate)
+          && this.contentUnit.equals(other.contentUnit);
+    return false;
   }
 }

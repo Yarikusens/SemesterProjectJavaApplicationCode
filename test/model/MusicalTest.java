@@ -77,4 +77,29 @@ class MusicalTest
     assertEquals("Circle of Life", musical1.getBestSongTitle());
     assertEquals(5.5, musical1.getAverageRating());
   }
+
+  @Test void equalsTest()
+  {
+    Musical musical = new Musical("Lion King", "Roger Allers and Rob Minkoff", new Date(24, 6, 1994),
+        new ArrayList<Genre>(List.of(Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(1, 28, 24), "Circle of Life");
+
+    Musical musicalEqual = new Musical("Lion King", "Roger Allers and Rob Minkoff", new Date(24, 6, 1994),
+        new ArrayList<Genre>(List.of(Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(1, 28, 24), "Circle of Life");
+
+    Musical musicalOtherBestSongTitle = new Musical("Lion King", "Roger Allers and Rob Minkoff", new Date(24, 6, 1994),
+        new ArrayList<Genre>(List.of(Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(1, 28, 24), "Square of Death");
+
+    Musical musicalOtherLength = new Musical("Lion King", "Roger Allers and Rob Minkoff", new Date(24, 6, 1994),
+        new ArrayList<Genre>(List.of(Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(2, 0, 0), "Circle of Life");
+
+    assertTrue(musical.equals(musical));
+    assertTrue(musical.equals(musicalEqual));
+    assertFalse(musical.equals(musicalOtherBestSongTitle));
+    assertFalse(musical.equals(musicalOtherLength));
+    assertFalse(musical.equals(null));
+  }
 }

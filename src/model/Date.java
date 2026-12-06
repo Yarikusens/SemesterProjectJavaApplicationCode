@@ -69,4 +69,11 @@ public class Date
     return new Date(today.getDayOfMonth(), today.getMonthValue(), today.getYear());
   }
 
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Date other)
+      return this.day == other.day && this.month == other.month && this.year == other.year;
+    return false;
+  }
 }

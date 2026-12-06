@@ -1,7 +1,5 @@
 package model;
 
-import model.Friend;
-
 import java.util.ArrayList;
 
 public class FriendList
@@ -13,9 +11,35 @@ public class FriendList
     this.friends= new ArrayList<Friend>();
   }
 
-  public ArrayList<Friend> getFriend()
+  public ArrayList<Friend> getFriends()
   {
     return friends;
+  }
+
+  public Friend getFriend(int index)
+  {
+    if (index < 0)
+      throw new IllegalArgumentException("Index cannot be negative!");
+    if (index > friends.size() - 1)
+      throw new IllegalArgumentException("Index cannot be higher than the size of list!");
+    return friends.get(index);
+  }
+
+  public Friend getFriendByName(String friendName)
+  {
+    if (friendName == null || friendName.isBlank())
+      throw new IllegalArgumentException("FriendName cannot be null or blank!");
+
+    for (Friend friendOnStep : friends)
+      if (friendOnStep.getUsername().equals(friendName))
+        return friendOnStep;
+
+    throw new IllegalArgumentException("Friend is not found!");
+  }
+
+  public int size()
+  {
+    return friends.size();
   }
 
   public void addFriend(Friend friend)
@@ -23,6 +47,9 @@ public class FriendList
     if(friend==null){
       throw new IllegalArgumentException("Friend cannot be null!");
     }
+    for (Friend friendInList : friends)
+      if (friend.getUsername().equals(friendInList.getUsername()))
+        throw new IllegalArgumentException("Name has to be unique!");
     friends.add(friend);
   }
 
@@ -32,5 +59,18 @@ public class FriendList
       throw new IllegalArgumentException("Friend cannot be null!");
     }
     friends.remove(friend);
+  }
+
+  public void editFriend(Friend oldVersion, Friend newVersion){
+    if (oldVersion == null)
+      throw new IllegalArgumentException("OldVersion cannot be null!");
+
+    for (Friend friendOnStep : friends)
+      if (friendOnStep.getUsername().equals(oldVersion.getUsername()))
+      {
+        friendOnStep.edit(newVersion);
+        return;
+      }
+    throw new IllegalArgumentException("OldVersion has not been found!");
   }
 }

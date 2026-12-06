@@ -57,4 +57,12 @@ public class Film extends ContentUnit
     setGenres(newVersion.getGenres());
     setLength(((Film)newVersion).getLength());
   }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Film other)
+      return super.equals(other) && this.length.equals(other.length);
+    return false;
+  }
 }

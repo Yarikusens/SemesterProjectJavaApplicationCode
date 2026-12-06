@@ -51,7 +51,7 @@ class RecordTest
     assertThrows(IllegalArgumentException.class,()->record.setContentUnit(null));
   }
 
-  @Test void editRecord()
+  @Test void edit()
   {
     Date watchdate= new Date(10,05,2020);
     ContentUnit unit= new Book("Hobbit");
@@ -61,9 +61,9 @@ class RecordTest
     ContentUnit unit1= new Book("Harry Potter");
     Record record1= new Record("Nice title!", 5, watchdate1, unit1);
 
-    assertThrows(IllegalArgumentException.class,()->record.editRecord(null));
+    assertThrows(IllegalArgumentException.class,()->record.edit(null));
 
-    assertDoesNotThrow(()->record.editRecord(record1));
+    assertDoesNotThrow(()->record.edit(record1));
     assertEquals("Nice title!", record.getReview());
     assertEquals(5, record.getRating());
     assertEquals("12.11.2021", record.getWatchDate().toString());
@@ -73,4 +73,23 @@ class RecordTest
         + "Number of pages: Unknown", record.getContentUnit().toString());
   }
 
+  @Test void equalsTest()
+  {
+    Record record = new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit"));
+
+    Record recordEqual = new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit"));
+
+    Record recordOtherReview = new Record("Bad lines!", 5, new Date(10,5,2020), new Book("Hobbit"));
+    Record recordOtherRating = new Record("Nice songs!", 10, new Date(10,5,2020), new Book("Hobbit"));
+    Record recordOtherWatchDate = new Record("Nice songs!", 5, new Date(1,1,2000), new Book("Hobbit"));
+    Record recordOtherContentUnit = new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Harry Potter"));
+
+    assertTrue(record.equals(record));
+    assertTrue(record.equals(recordEqual));
+    assertFalse(record.equals(recordOtherReview));
+    assertFalse(record.equals(recordOtherRating));
+    assertFalse(record.equals(recordOtherWatchDate));
+    assertFalse(record.equals(recordOtherContentUnit));
+    assertFalse(record.equals(null));
+  }
 }

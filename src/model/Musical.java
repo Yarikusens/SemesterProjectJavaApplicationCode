@@ -73,4 +73,12 @@ public class Musical extends ContentUnit
     setLength(((Musical)newVersion).getLength());
     setBestSongTitle(((Musical)newVersion).getBestSongTitle());
   }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Musical other)
+      return super.equals(other) && length.equals(other.length) && bestSongTitle.equals(other.bestSongTitle);
+    return false;
+  }
 }

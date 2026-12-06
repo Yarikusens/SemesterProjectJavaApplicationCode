@@ -42,4 +42,14 @@ public class Time
       return String.format("%02d:%02d", getHours(), getMinutes());
     return String.format("%02d:%02d:%02d", getHours(), getMinutes(), getSeconds());
   }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Time other)
+    {
+      return this.totalSeconds == other.getTotalSeconds();
+    }
+    return false;
+  }
 }

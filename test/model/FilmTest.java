@@ -67,4 +67,24 @@ class FilmTest
     assertEquals("02:21:38", film1.getLengthToString());
     assertEquals(5.5, film1.getAverageRating());
   }
+
+  @Test void equalsTest()
+  {
+    Film film = new Film("Martian", "Ridley Scott", new Date(2, 10, 2015),
+      new ArrayList<Genre>(List.of(Genre.SCI_FI, Genre.ADVENTURE, Genre.DRAMA)),
+      new Time(2, 21, 38));
+
+    Film filmEqual = new Film("Martian", "Ridley Scott", new Date(2, 10, 2015),
+        new ArrayList<Genre>(List.of(Genre.SCI_FI, Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(2, 21, 38));
+
+    Film filmOtherLength = new Film("Martian", "Ridley Scott", new Date(2, 10, 2015),
+        new ArrayList<Genre>(List.of(Genre.SCI_FI, Genre.ADVENTURE, Genre.DRAMA)),
+        new Time(1, 0, 0));
+
+    assertTrue(film.equals(film));
+    assertTrue(film.equals(filmEqual));
+    assertFalse(film.equals(filmOtherLength));
+    assertFalse(film.equals(null));
+  }
 }

@@ -1,6 +1,5 @@
 package model;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class Friend
@@ -28,9 +27,18 @@ public class Friend
     this.username = username;
   }
 
-  public ArrayList<Record> getRecord()
+  public ArrayList<Record> getRecords()
   {
     return records;
+  }
+
+  public Record getRecord(int index)
+  {
+    if (index < 0)
+      throw new IllegalArgumentException("Index cannot be negative!");
+    if (index > records.size() - 1)
+      throw new IllegalArgumentException("Index cannot be higher than the size of list!");
+    return records.get(index);
   }
 
   public void addRecord(Record record)
@@ -39,6 +47,21 @@ public class Friend
       throw new IllegalArgumentException("Record cannot be null!");
     }
     records.add(record);
+    record.getContentUnit().addRating(record.getRating());
+  }
+
+  public void editRecord(Record oldVersion, Record newVersion)
+  {
+    if (oldVersion == null)
+      throw new IllegalArgumentException("OldVersion cannot be null!");
+
+    for (Record recordInList : records)
+      if (recordInList.equals(oldVersion))
+      {
+        recordInList.edit(newVersion);
+        return;
+      }
+    throw new IllegalArgumentException("OldVersion has not been found!");
   }
 
   public void removeRecord(Record record)
@@ -47,12 +70,21 @@ public class Friend
       throw new IllegalArgumentException("Record cannot be null!");
     }
     records.remove(record);
+    record.getContentUnit().removeRating(record.getRating());
   }
 
-  public void editFriend(Friend newVersion){
+  public void edit(Friend newVersion){
     if(newVersion==null){
       throw new IllegalArgumentException("newVersion cannot be null.");
     }
     setUsername(newVersion.getUsername());
+  }
+
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj instanceof Friend other)
+      return this.username.equals(other.username) && this.records.equals(other.records);
+    return false;
   }
 }
