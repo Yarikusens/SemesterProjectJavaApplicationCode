@@ -74,10 +74,10 @@ class CollectionModelTest
     CollectionModel model = new CollectionModelManager();
 
     model.registerFriend(new Friend("Bob"));
-    assertEquals(1, model.getCollection().getAllFriends().size());
+    assertEquals(1, model.getCollection().getAllFriends().getSize());
 
     assertDoesNotThrow(() -> model.removeFriend(new Friend("Bob")));
-    assertEquals(0, model.getCollection().getAllFriends().size());
+    assertEquals(0, model.getCollection().getAllFriends().getSize());
   }
 
   @Test void removeContentUnitTest()
@@ -85,10 +85,10 @@ class CollectionModelTest
     CollectionModel model = new CollectionModelManager();
 
     model.registerContentUnit(new Book("Harry Potter"));
-    assertEquals(1, model.getCollection().getAllContentUnits().size());
+    assertEquals(1, model.getCollection().getAllContentUnits().getSize());
 
     assertDoesNotThrow(() -> model.removeContentUnit(new Book("Harry Potter")));
-    assertEquals(0, model.getCollection().getAllContentUnits().size());
+    assertEquals(0, model.getCollection().getAllContentUnits().getSize());
   }
 
   @Test void removeRecordOnFriendTest()

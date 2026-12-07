@@ -47,9 +47,7 @@ public class Time
   public boolean equals(Object obj)
   {
     if (obj instanceof Time other)
-    {
       return this.totalSeconds == other.getTotalSeconds();
-    }
     return false;
   }
 }

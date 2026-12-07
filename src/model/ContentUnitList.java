@@ -17,7 +17,7 @@ public class ContentUnitList {
     return contentUnits.get(index);
   }
 
-  public int size()
+  public int getSize()
   {
     return contentUnits.size();
   }

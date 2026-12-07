@@ -37,7 +37,7 @@ public class FriendList
     throw new IllegalArgumentException("Friend is not found!");
   }
 
-  public int size()
+  public int getSize()
   {
     return friends.size();
   }

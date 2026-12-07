@@ -6,6 +6,7 @@ public enum Genre {
   FANTASY("Fantasy"),
   ROMANCE("Romance"),
   ADVENTURE("Adventure"),
+  SITCOM("Sitcom"),
   HORROR("Horror"),
   THRILLER("Thriller"),
   DRAMA("Drama"),
@@ -17,13 +18,13 @@ public enum Genre {
   NON_FICTION("Non-fiction"),
   OTHER("Other");
 
-  private final String label;
+  private final String LABEL;
 
   Genre(String label) {
-    this.label = label;
+    this.LABEL = label;
   }
 
   public String getLabel() {
-    return label;
+    return LABEL;
   }
 }

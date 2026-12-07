@@ -1,7 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-
 public interface CollectionModel
 {
   void registerFriend(Friend friend);
