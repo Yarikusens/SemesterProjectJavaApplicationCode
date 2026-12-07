@@ -1,0 +1,47 @@
+{
+  "friends": [
+    {
+      "username": "Bob",
+      "records": [
+        {
+          "review": "Nice songs!",
+          "rating": 5,
+          "watchDate": {
+            "day": 10,
+            "month": 5,
+            "year": 2020
+          },
+          "contentUnit": {
+            "numberOfPages": 0,
+            "title": "Hobbit",
+            "author": "Unknown",
+            "genres": [],
+            "ratings": [
+              5
+            ],
+            "class-type": "Book"
+          }
+        },
+        {
+          "review": "Nice title!",
+          "rating": 10,
+          "watchDate": {
+            "day": 12,
+            "month": 11,
+            "year": 2021
+          },
+          "contentUnit": {
+            "numberOfPages": 0,
+            "title": "Harry Potter",
+            "author": "Unknown",
+            "genres": [],
+            "ratings": [
+              10
+            ],
+            "class-type": "Book"
+          }
+        }
+      ]
+    }
+  ]
+}
