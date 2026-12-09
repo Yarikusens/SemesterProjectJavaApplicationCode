@@ -1,0 +1,24 @@
+{
+  "contentUnits": [
+    {
+      "numberOfPages": 0,
+      "title": "Hobbit",
+      "author": "Unknown",
+      "genres": [],
+      "ratings": [
+        5
+      ],
+      "class-type": "Book"
+    },
+    {
+      "numberOfPages": 0,
+      "title": "Harry Potter",
+      "author": "Unknown",
+      "genres": [],
+      "ratings": [
+        10
+      ],
+      "class-type": "Book"
+    }
+  ]
+}

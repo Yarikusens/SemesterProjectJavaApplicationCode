@@ -21,4 +21,6 @@ public interface CollectionModel
   void removeRecordOnFriend(Record record, String friendName);
 
   Collection getCollection();
+
+  void saveData();
 }

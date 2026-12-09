@@ -1,12 +1,58 @@
 package model;
 
+import utils.CollectionPersistence;
+import utils.JsonFileCollectionPersistence;
+import utils.PersistenceException;
+
 public class CollectionModelManager implements CollectionModel
 {
   private Collection collection;
+  private CollectionPersistence collectionPersistence;
 
-  public CollectionModelManager()
+  public CollectionModelManager(String fileNameFriends, String fileNameContentUnits)
   {
     collection = new Collection();
+    try
+    {
+      collectionPersistence = new JsonFileCollectionPersistence(fileNameFriends, fileNameContentUnits);
+      FriendList loadedFriendList = collectionPersistence.loadFriendList();
+      ContentUnitList loadedContentUnitList = collectionPersistence.loadContentUnitList();
+
+      if (loadedFriendList == null || loadedContentUnitList == null)
+      {
+        //System.out.println("No save was found, so new collection is created. ");
+        return;
+      }
+
+      for (Friend friend : loadedFriendList.getFriends())
+        for (Record record : friend.getRecords())
+          for (ContentUnit contentUnit : loadedContentUnitList.getContentUnits())
+            if (record.getContentUnit().equals(contentUnit))
+            {
+              record.setContentUnit(contentUnit);
+              break;
+            }
+
+      collection.setAllFriends(loadedFriendList);
+      collection.setAllContentUnits(loadedContentUnitList);
+    }
+    catch (PersistenceException e)
+    {
+      //System.out.println("No save was found, so new collection is created. ");
+    }
+  }
+
+  @Override
+  public void saveData()
+  {
+    try
+    {
+      collectionPersistence.save(collection.getAllFriends(), collection.getAllContentUnits());
+    }
+    catch (Exception e)
+    {
+      System.out.println("Collection was not saved! ");
+    }
   }
 
   public void registerFriend(Friend friend)

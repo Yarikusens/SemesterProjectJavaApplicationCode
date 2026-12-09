@@ -14,15 +14,14 @@ class CollectionPersistenceTest {
 
   @Test 
   void savingACollection() {
-    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/resources/friends/friends.json", "SemesterProjectJavaApplicationCode/resources/contentUnits/contentUnits.json");
-    assertDoesNotThrow(() -> persistence.saveFriendList(createCollections().getCollection().getAllFriends()));
-    assertDoesNotThrow(()-> persistence.saveContentUnitList(createCollections().getCollection().getAllContentUnits()));
+    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/test/utils/test1/friends.json", "SemesterProjectJavaApplicationCode/test/utils/test1/contentUnits.json");
+    assertDoesNotThrow(() -> persistence.save(createCollections().getCollection().getAllFriends(),
+        createCollections().getCollection().getAllContentUnits()));
   }
 
   @Test void loadingACollection() throws PersistenceException
   {
-    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/resources/friends/friends.json", "SemesterProjectJavaApplicationCode/resources/contentUnits/contentUnits.json");
-    ContentUnitList contentlist = persistence.loadContentUnitList();
+    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/test/utils/test1/friends.json", "SemesterProjectJavaApplicationCode/test/utils/test1/contentUnits.json");
 
     assertDoesNotThrow(() ->  persistence.loadFriendList());
     assertDoesNotThrow(()-> persistence.loadContentUnitList());
@@ -45,7 +44,7 @@ class CollectionPersistenceTest {
     Record record1 = new Record("Nice songs!", 5,new Date(10, 5, 2020), hobbit);
     Record record2 = new Record("Nice title!", 10, new Date(12, 11, 2021), harryPotter);
 
-    CollectionModel model = new CollectionModelManager();
+    CollectionModel model = new CollectionModelManager(null, null);
     model.registerContentUnit(hobbit);
     model.registerContentUnit(harryPotter);
     model.registerFriend(new Friend("Bob"));
@@ -66,7 +65,7 @@ class CollectionPersistenceTest {
     series1.setGenres(new ArrayList<Genre>(List.of(Genre.COMEDY, Genre.FANTASY, Genre.ADVENTURE)));
     series1.setProductionDate(new Date(16,1,2019));
 
-    CollectionModel model = new CollectionModelManager();
+    CollectionModel model = new CollectionModelManager(null, null);
     model.registerContentUnit(musical1);
     model.registerContentUnit(film1);
     model.registerContentUnit(series1);
@@ -89,9 +88,7 @@ class CollectionPersistenceTest {
     model.registerRecordToAFriend(record2, "Yaro");
     model.registerRecordToAFriend(record3, "Avely");
 
-    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/resources/friends/friends.json", "SemesterProjectJavaApplicationCode/resources/contentUnits/contentUnits.json");
-    persistence.saveFriendList(model.getCollection().getAllFriends());
-    persistence.saveContentUnitList(model.getCollection().getAllContentUnits());
-
+    JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/test/utils/test2/friends.json", "SemesterProjectJavaApplicationCode/test/utils/test2/contentUnits.json");
+    persistence.save(model.getCollection().getAllFriends(), model.getCollection().getAllContentUnits());
   }
 }

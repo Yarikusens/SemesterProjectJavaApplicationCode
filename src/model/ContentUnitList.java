@@ -17,6 +17,11 @@ public class ContentUnitList {
     return contentUnits.get(index);
   }
 
+  public ArrayList<ContentUnit> getContentUnits()
+  {
+    return contentUnits;
+  }
+
   public int getSize()
   {
     return contentUnits.size();

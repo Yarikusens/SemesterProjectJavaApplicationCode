@@ -20,9 +20,10 @@ public class JsonFileCollectionPersistence implements CollectionPersistence {
   }
 
 
-   public void saveFriendList(FriendList friendList) throws PersistenceException {
+   public void save(FriendList friendList, ContentUnitList contentUnits) throws PersistenceException {
     try{
       parser.toJsonFile(friendList, fileNameFriends);
+      parser.toJsonFile(contentUnits, fileNameContentUnits);
     }
     catch (ParserException e){
       throw new PersistenceException("The data is not saved, something went wrong", e);
@@ -36,15 +37,6 @@ public class JsonFileCollectionPersistence implements CollectionPersistence {
     }
     catch (ParserException e) {
       throw new PersistenceException("Couldn't load the data", e);
-    }
-  }
-
-  public void saveContentUnitList(ContentUnitList contentUnits) throws PersistenceException {
-    try{
-      parser.toJsonFile(contentUnits, fileNameContentUnits);
-    }
-    catch (ParserException e){
-      throw new PersistenceException("The data is not saved, something went wrong", e);
     }
   }
 

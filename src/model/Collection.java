@@ -20,4 +20,14 @@ public class Collection
   {
     return allContentUnits;
   }
+
+  public void setAllFriends(FriendList friendList)
+  {
+    this.allFriends = friendList;
+  }
+
+  public void setAllContentUnits(ContentUnitList contentUnitList)
+  {
+    this.allContentUnits = contentUnitList;
+  }
 }
