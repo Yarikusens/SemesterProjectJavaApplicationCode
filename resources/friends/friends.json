@@ -1,44 +1,100 @@
 {
   "friends": [
     {
-      "username": "Bob",
+      "username": "Lynx",
       "records": [
         {
           "review": "Nice songs!",
-          "rating": 5,
+          "rating": 8,
           "watchDate": {
-            "day": 10,
-            "month": 5,
-            "year": 2020
+            "day": 3,
+            "month": 12,
+            "year": 2026
           },
           "contentUnit": {
-            "numberOfPages": 0,
-            "title": "Hobbit",
-            "author": "Unknown",
-            "genres": [],
-            "ratings": [
-              5
+            "bestSongTitle": "Circle of Life",
+            "length": {
+              "totalSeconds": 5304
+            },
+            "title": "Lion King",
+            "author": "Roger Allers",
+            "productionDate": {
+              "day": 24,
+              "month": 6,
+              "year": 1994
+            },
+            "genres": [
+              "ADVENTURE",
+              "FANTASY"
             ],
-            "class-type": "Book"
+            "ratings": [
+              8
+            ],
+            "class-type": "Musical"
           }
-        },
+        }
+      ]
+    },
+    {
+      "username": "Yaro",
+      "records": [
         {
-          "review": "Nice title!",
+          "review": "Rick: Listen, Morty, I hate to break it to you, but what people call \"love\" is just a chemical reaction that compels animals to breed. It hits hard, Morty, then it slowly fades, leaving you stranded in a failing marriage. I did it. Your parents are gonna do it",
           "rating": 10,
           "watchDate": {
-            "day": 12,
+            "day": 11,
             "month": 11,
-            "year": 2021
+            "year": 2022
           },
           "contentUnit": {
-            "numberOfPages": 0,
-            "title": "Harry Potter",
+            "numberOfSeasons": 0,
+            "title": "Rick and Morty",
             "author": "Unknown",
-            "genres": [],
+            "productionDate": {
+              "day": 16,
+              "month": 1,
+              "year": 2019
+            },
+            "genres": [
+              "COMEDY",
+              "FANTASY",
+              "ADVENTURE"
+            ],
             "ratings": [
               10
             ],
-            "class-type": "Book"
+            "class-type": "Series"
+          }
+        }
+      ]
+    },
+    {
+      "username": "Avely",
+      "records": [
+        {
+          "review": "Cool! ",
+          "rating": 9,
+          "watchDate": {
+            "day": 16,
+            "month": 11,
+            "year": 2025
+          },
+          "contentUnit": {
+            "length": {
+              "totalSeconds": 10143
+            },
+            "title": "Interstellar",
+            "author": "Unknown",
+            "productionDate": {
+              "day": 26,
+              "month": 10,
+              "year": 2014
+            },
+            "genres": [],
+            "ratings": [
+              9
+            ],
+            "class-type": "Film"
           }
         }
       ]
