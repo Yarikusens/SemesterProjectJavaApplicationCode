@@ -113,8 +113,8 @@ public class AddContentUnitViewController
           case "Musical":
             optionalField1Label.setText("Length: ");
             optionalField2Label.setText("Best song: ");
-            optionalField2Label.setVisible(false);
-            optionalField2.setVisible(false);
+            optionalField2Label.setVisible(true);
+            optionalField2.setVisible(true);
             break;
         }
       }
@@ -185,7 +185,7 @@ public class AddContentUnitViewController
     }
     catch (NumberFormatException e)
     {
-      errorLabel.setText("Invalid grade input!");
+      errorLabel.setText("Invalid number input! ");
     }
     catch (Exception e)
     {

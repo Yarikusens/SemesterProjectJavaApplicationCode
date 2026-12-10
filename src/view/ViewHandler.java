@@ -50,11 +50,11 @@ public class ViewHandler {
             title = "Compare Friends";
             break;
           case "contentUnitListView" :
-            root = loadContentUnitListView("/ContentListView.fxml", contentUnitState);
+            root = loadContentUnitListView("/ContentListView.fxml");
             title = "Content";
             break;
           case "contentUnitDetailsView":
-            root = loadContentUnitDetailsView("/ContentUnitDetailsView.fxml", contentUnitState);
+            root = loadContentUnitDetailsView("/ContentUnitDetailsView.fxml");
             title = "Content Details";
             break;
 
@@ -84,7 +84,7 @@ public class ViewHandler {
         title = purpose.equals("add") ? "Add Record" : "Edit Record";
         break;
       case "addContentUnitView":
-        root = loadAddContentUnitView("/AddContentUnitView.fxml", contentUnitState, purpose);
+        root = loadAddContentUnitView("/AddContentUnitView.fxml", purpose);
         title = purpose.equals("add") ? "Add Content" : "Edit Content";
         break;
       default:
