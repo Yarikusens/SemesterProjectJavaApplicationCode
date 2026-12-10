@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import model.CollectionModel;
+import model.ContentUnit;
 
 public class ViewHandler {
   private Scene currentScene;
@@ -14,21 +15,27 @@ public class ViewHandler {
   private FriendViewState friendViewState;
   private RecordViewState recordViewState;
 
+  private AddContentUnitViewController addContentUnitViewController;
+  private ContentListViewController contentListViewController;
+  private ContentUnitDetailsController contentUnitDetailsController;
+
   public ViewHandler(CollectionModel model){
     this.model = model;
     this.contentUnitState = new ContentUnitViewState();
     this.recordViewState = new RecordViewState();
     this.friendViewState = new FriendViewState();
+    this.currentScene = new Scene(new Region());
   }
 
   public void start(Stage primaryStage){
     this.primaryStage = primaryStage;
-    openView("friendListView");
+    openView("contentUnitListView");
+    //openView("friendListView");
   }
 
   public void openView(String id){
-    Region root;
-    String title;
+    Region root = null;
+    String title = null;
         switch(id) {
           case "friendListView":
             root = loadFriendListView("/FriendListView.fxml");
@@ -43,11 +50,11 @@ public class ViewHandler {
             title = "Compare Friends";
             break;
           case "contentUnitListView" :
-      //      root = contentUnitListView("/ContentUnitListView.fxml");
+            root = loadContentUnitListView("/ContentListView.fxml", contentUnitState);
             title = "Content";
             break;
           case "contentUnitDetailsView":
-   //         root = contentUnitDetailsView("/ContentUnitDetailsView.fxml");
+            root = loadContentUnitDetailsView("/ContentUnitDetailsView.fxml", contentUnitState);
             title = "Content Details";
             break;
 
@@ -56,16 +63,16 @@ public class ViewHandler {
             title = "";
     }
 
-//    currentScene.setRoot(root);
+    currentScene.setRoot(root);
     primaryStage.setTitle(title);
     primaryStage.setScene(currentScene);
-//    primaryStage.setWidth(root.getPrefWidth());
- //   primaryStage.setHeight(root.getPrefHeight());
+    primaryStage.setWidth(root.getPrefWidth());
+    primaryStage.setHeight(root.getPrefHeight());
     primaryStage.show();
   }
 
   public void openView(String id, String purpose){
-    Region root;
+    Region root = null;
     String title;
     switch(id) {
       case "addFriendView":
@@ -77,7 +84,7 @@ public class ViewHandler {
         title = purpose.equals("add") ? "Add Record" : "Edit Record";
         break;
       case "addContentUnitView":
-  //      root =  addContentUnitView("/AddContentUnitView.fxml", purpose);
+        root = loadAddContentUnitView("/AddContentUnitView.fxml", contentUnitState, purpose);
         title = purpose.equals("add") ? "Add Content" : "Edit Content";
         break;
       default:
@@ -85,11 +92,11 @@ public class ViewHandler {
         title = "";
     }
 
-//    currentScene.setRoot(root);
+    currentScene.setRoot(root);
     primaryStage.setTitle(title);
     primaryStage.setScene(currentScene);
- //   primaryStage.setWidth(root.getPrefWidth());
-  //  primaryStage.setHeight(root.getPrefHeight());
+    primaryStage.setWidth(root.getPrefWidth());
+    primaryStage.setHeight(root.getPrefHeight());
     primaryStage.show();
   }
 
@@ -107,4 +114,68 @@ public class ViewHandler {
     return root;
   }
 
+  private Region loadContentUnitListView(String fxmlFile, ContentUnitViewState state)
+  {
+    if (contentListViewController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        contentListViewController = loader.getController();
+        contentListViewController.init(this, model, root, state);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
+    }
+    else
+    {
+      contentListViewController.reset();
+    }
+    return contentListViewController.getRoot();
+  }
+
+  private Region loadContentUnitDetailsView(String fxmlFile, ContentUnitViewState state)
+  {
+    if (contentUnitDetailsController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        contentUnitDetailsController = loader.getController();
+        contentUnitDetailsController.init(this, model, root, state);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
+    }
+    else
+    {
+      contentUnitDetailsController.reset();
+    }
+    return contentUnitDetailsController.getRoot();
+  }
+
+  private Region loadAddContentUnitView(String fxmlFile, ContentUnitViewState state, String purpose)
+  {
+    try
+    {
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource(fxmlFile));
+      Region root = loader.load();
+      addContentUnitViewController = loader.getController();
+      addContentUnitViewController.init(this, model, root, state, purpose);
+    }
+    catch (Exception e)
+    {
+      e.printStackTrace();
+    }
+    return addContentUnitViewController.getRoot();
+  }
 }

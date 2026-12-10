@@ -27,4 +27,11 @@ public enum Genre {
   public String getLabel() {
     return LABEL;
   }
+
+  public static Genre fromLabel(String label) {
+    for (Genre genre : values())
+      if (genre.LABEL.equals(label))
+        return genre;
+    throw new IllegalArgumentException("Invalid genre label! ");
+  }
 }

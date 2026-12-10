@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox minHeight="450.0" minWidth="400.0" prefHeight="450.0" prefWidth="417.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.AddContentUnitViewController">
+   <children>
+      <HBox alignment="CENTER" minWidth="300.0" prefHeight="37.0" prefWidth="422.0">
+         <children>
+            <Label fx:id="headerLabel" text="Add content">
+               <font>
+                  <Font size="18.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+      <HBox prefHeight="223.0" prefWidth="600.0">
+         <children>
+            <VBox alignment="CENTER_LEFT" minWidth="185.0" prefHeight="316.0" prefWidth="1920.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="258.0">
+                     <children>
+                        <Label minWidth="31.0" prefHeight="18.0" prefWidth="31.0" text="Title: " />
+                        <TextField fx:id="titleField" prefHeight="26.0" prefWidth="1920.0">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="258.0">
+                     <children>
+                        <Label minWidth="46.0" prefHeight="18.0" prefWidth="46.0" text="Author: " />
+                        <TextField fx:id="authorField" minWidth="118.0" prefHeight="26.0" prefWidth="1920.0">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="34.0" prefHeight="19.0" prefWidth="258.0">
+                     <children>
+                        <Label minWidth="94.0" prefHeight="18.0" prefWidth="94.0" text="Production date: " />
+                        <TextField fx:id="productionDateField" prefHeight="26.0" prefWidth="1920.0">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                  </HBox>
+                  <VBox prefHeight="111.0" prefWidth="186.0">
+                     <children>
+                        <Label text="Category:">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <RadioButton fx:id="bookToggle" mnemonicParsing="false" text="Book">
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="5.0" />
+                           </VBox.margin>
+                           <toggleGroup>
+                              <ToggleGroup fx:id="categoryGroup" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="seriesToggle" mnemonicParsing="false" text="Series" toggleGroup="$categoryGroup">
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="5.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                        <RadioButton fx:id="filmToggle" mnemonicParsing="false" text="Film" toggleGroup="$categoryGroup">
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="5.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                        <RadioButton fx:id="musicalToggle" mnemonicParsing="false" text="Musical" toggleGroup="$categoryGroup">
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="5.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="0.0" prefWidth="186.0">
+                     <children>
+                        <Label fx:id="optionalField1Label" minWidth="114.0" prefHeight="18.0" prefWidth="114.0" text="Optional field 1:" />
+                        <TextField fx:id="optionalField1" prefHeight="26.0" prefWidth="1920.0">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="2.0" prefWidth="186.0">
+                     <children>
+                        <Label fx:id="optionalField2Label" minWidth="60.0" prefHeight="18.0" prefWidth="60.0" text="Best song:" />
+                        <TextField fx:id="optionalField2" prefHeight="26.0" prefWidth="1920.0">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+            </VBox>
+            <VBox fx:id="genresGroup" minWidth="100.0" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label text="Genres:" />
+                  <CheckBox mnemonicParsing="false" text="Action">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="28.0" mnemonicParsing="false" text="Adventure">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="45.0" mnemonicParsing="false" text="Comedy">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="63.0" mnemonicParsing="false" text="Documentary">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="80.0" mnemonicParsing="false" text="Drama">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="98.0" mnemonicParsing="false" text="Educational">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="116.0" mnemonicParsing="false" text="Fantasy">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="133.0" mnemonicParsing="false" text="Horror">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="151.0" mnemonicParsing="false" text="Non-fiction">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="168.0" mnemonicParsing="false" text="Romance">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="186.0" mnemonicParsing="false" text="Sci-fi">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="204.0" mnemonicParsing="false" text="Self-help">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="221.0" mnemonicParsing="false" text="Sitcom">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="239.0" mnemonicParsing="false" text="Thriller">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+                  <CheckBox layoutX="10.0" layoutY="256.0" mnemonicParsing="false" text="Other">
+                     <VBox.margin>
+                        <Insets bottom="1.0" top="1.0" />
+                     </VBox.margin>
+                  </CheckBox>
+               </children>
+               <HBox.margin>
+                  <Insets bottom="10.0" />
+               </HBox.margin>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="0.0" prefWidth="362.0">
+         <children>
+            <Label fx:id="errorLabel" text="Error: error example 404" textFill="RED" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" minHeight="50.0" prefHeight="50.0" prefWidth="444.0">
+         <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#cancelPressed" text="Cancel">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+               <HBox.margin>
+                  <Insets bottom="10.0" />
+               </HBox.margin>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#submitPressed" text="Submit">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Button>
+               </children>
+               <HBox.margin>
+                  <Insets bottom="10.0" />
+               </HBox.margin>
+            </HBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>
