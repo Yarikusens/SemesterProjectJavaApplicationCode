@@ -114,7 +114,7 @@ public class ViewHandler {
     return root;
   }
 
-  private Region loadContentUnitListView(String fxmlFile, ContentUnitViewState state)
+  private Region loadContentUnitListView(String fxmlFile)
   {
     if (contentListViewController == null)
     {
@@ -124,7 +124,7 @@ public class ViewHandler {
         loader.setLocation(getClass().getResource(fxmlFile));
         Region root = loader.load();
         contentListViewController = loader.getController();
-        contentListViewController.init(this, model, root, state);
+        contentListViewController.init(this, model, root, contentUnitState);
       }
       catch (Exception e)
       {
@@ -138,7 +138,7 @@ public class ViewHandler {
     return contentListViewController.getRoot();
   }
 
-  private Region loadContentUnitDetailsView(String fxmlFile, ContentUnitViewState state)
+  private Region loadContentUnitDetailsView(String fxmlFile)
   {
     if (contentUnitDetailsController == null)
     {
@@ -148,7 +148,7 @@ public class ViewHandler {
         loader.setLocation(getClass().getResource(fxmlFile));
         Region root = loader.load();
         contentUnitDetailsController = loader.getController();
-        contentUnitDetailsController.init(this, model, root, state);
+        contentUnitDetailsController.init(this, model, root, contentUnitState);
       }
       catch (Exception e)
       {
@@ -162,7 +162,7 @@ public class ViewHandler {
     return contentUnitDetailsController.getRoot();
   }
 
-  private Region loadAddContentUnitView(String fxmlFile, ContentUnitViewState state, String purpose)
+  private Region loadAddContentUnitView(String fxmlFile, String purpose)
   {
     try
     {
@@ -170,7 +170,7 @@ public class ViewHandler {
       loader.setLocation(getClass().getResource(fxmlFile));
       Region root = loader.load();
       addContentUnitViewController = loader.getController();
-      addContentUnitViewController.init(this, model, root, state, purpose);
+      addContentUnitViewController.init(this, model, root, contentUnitState, purpose);
     }
     catch (Exception e)
     {
