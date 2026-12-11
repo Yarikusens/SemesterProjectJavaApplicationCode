@@ -72,7 +72,7 @@ public class AddRecordViewController
       if (purpose.equals("add"))
         model.registerRecordToAFriend(new Record(review, rating, watchDate, state.getSelectedRecord().getContentUnit()), state.getSelectedFriendName());
       else
-        model.editRecordOnFriend(state.getSelectedRecord(), state.getSelectedFriendName()); // will fix by putting friend in record state later
+        model.editRecordOnFriend(state.getSelectedRecord(), new Record(review, rating, watchDate, state.getSelectedRecord().getContentUnit()), state.getSelectedFriendName());
       viewHandler.openView("FriendsDetailsView");
     }
     catch (NumberFormatException e)
