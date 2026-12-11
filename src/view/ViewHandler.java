@@ -18,6 +18,7 @@ public class ViewHandler {
   private AddContentUnitViewController addContentUnitViewController;
   private ContentListViewController contentListViewController;
   private ContentUnitDetailsController contentUnitDetailsController;
+  private AddRecordViewController addRecordViewController;
 
   public ViewHandler(CollectionModel model){
     this.model = model;
@@ -80,7 +81,7 @@ public class ViewHandler {
         title = purpose.equals("add") ? "Add Friend" : "Edit Friend";
         break;
       case "addRecordView":
-    //    root =  addRecordView("/AddRecordView.fxml", purpose);
+        root =  loadAddRecordView("/AddRecordView.fxml", purpose);
         title = purpose.equals("add") ? "Add Record" : "Edit Record";
         break;
       case "addContentUnitView":
@@ -170,6 +171,23 @@ public class ViewHandler {
       loader.setLocation(getClass().getResource(fxmlFile));
       Region root = loader.load();
       addContentUnitViewController = loader.getController();
+      addContentUnitViewController.init(this, model, root, contentUnitState, purpose);
+    }
+    catch (Exception e)
+    {
+      e.printStackTrace();
+    }
+    return addContentUnitViewController.getRoot();
+  }
+
+  private Region loadAddRecordView(String fxmlFile, String purpose)
+  {
+    try
+    {
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource(fxmlFile));
+      Region root = loader.load();
+      addRecordViewController = loader.getController();
       addContentUnitViewController.init(this, model, root, contentUnitState, purpose);
     }
     catch (Exception e)

@@ -48,6 +48,16 @@ public class Record
     return watchDate;
   }
 
+  public String getWatchDateToString()
+  {
+    return watchDate == null ? "Unknown" : watchDate.toString();
+  }
+
+  public String getRatingToString()
+  {
+    return Integer.toString(rating);
+  }
+
   public void setWatchDate(Date watchDate)
   {
     if(watchDate==null){
