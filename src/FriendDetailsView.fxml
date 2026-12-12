@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox minHeight="300.0" minWidth="800.0" prefHeight="600.0" prefWidth="445.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.FriendDetailsViewController">
+    <children>
+        <HBox alignment="CENTER" minWidth="300.0" prefHeight="37.0" prefWidth="422.0">
+            <children>
+                <Label fx:id="headerLabel">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                    <HBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                    </HBox.margin>
+                </Label>
+            </children>
+            <VBox.margin>
+                <Insets bottom="10.0" top="10.0" />
+            </VBox.margin>
+        </HBox>
+        <HBox prefHeight="750.0" prefWidth="600.0">
+            <children>
+                <VBox minWidth="185.0" prefHeight="354.0" prefWidth="790.0">
+                    <children>
+                        <HBox alignment="TOP_RIGHT" prefHeight="19.0" prefWidth="258.0">
+                            <children>
+                                <Button alignment="CENTER_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editUsernamePressed" text="Edit username">
+                                    <HBox.margin>
+                                        <Insets />
+                                    </HBox.margin>
+                                </Button>
+                                <Button alignment="CENTER_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#addRecordPressed" prefHeight="26.0" prefWidth="89.0" text="Add record">
+                                    <HBox.margin>
+                                        <Insets left="10.0" right="10.0" />
+                                    </HBox.margin>
+                                </Button>
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="5.0" top="5.0" />
+                            </VBox.margin>
+                        </HBox>
+                        <HBox prefHeight="700.0" prefWidth="200.0">
+                            <children>
+                                <VBox fx:id="contentVBox" prefHeight="151.0" prefWidth="782.0" />
+                            </children>
+                        </HBox>
+                    </children>
+                    <HBox.margin>
+                        <Insets left="10.0" />
+                    </HBox.margin>
+                </VBox>
+            </children>
+        </HBox>
+        <HBox alignment="CENTER" minHeight="50.0" prefHeight="50.0" prefWidth="444.0">
+            <children>
+                <HBox alignment="CENTER" prefHeight="45.0" prefWidth="200.0">
+                    <children>
+                        <Button mnemonicParsing="false" text="Go back" onAction="#backPressed">
+                            <HBox.margin>
+                                <Insets />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </HBox.margin>
+                </HBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

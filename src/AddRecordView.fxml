@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox minHeight="450.0" minWidth="400.0" prefHeight="450.0" prefWidth="417.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.AddContentUnitViewController">
+<VBox minHeight="450.0" minWidth="400.0" prefHeight="450.0" prefWidth="417.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.AddRecordViewController">
     <children>
         <HBox alignment="CENTER" minWidth="300.0" prefHeight="37.0" prefWidth="422.0">
             <children>
