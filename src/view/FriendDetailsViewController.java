@@ -3,13 +3,14 @@ package view;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.CollectionModel;
+
+import java.util.Optional;
 
 public class FriendDetailsViewController {
   @FXML private Label headerLabel;
@@ -39,9 +40,9 @@ public class FriendDetailsViewController {
 
       final int index = i;
       Button remove = new Button("Remove");
-      remove.setOnAction(e -> remove(index));
+      remove.setOnAction(e -> removeRecordPressed(index));
       Button edit = new Button("Edit");
-      edit.setOnAction(e -> edit(index));
+      edit.setOnAction(e -> editRecordPressed(index));
       hbox.setAlignment(Pos.CENTER_RIGHT);
       hbox.getChildren().addAll(edit, remove);
 
@@ -60,12 +61,37 @@ public class FriendDetailsViewController {
     return root;
   }
 
-  public void remove(int index){
+  public void removeFriendPressed(){
+    ButtonType removeButton = new ButtonType("Remove", ButtonBar.ButtonData.OK_DONE);
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to remove \""
+        + state.getSelectedFriend().getUsername()
+        + "\"? They will be permanently deleted.", removeButton, ButtonType.CANCEL);
+    alert.setTitle("Confirm removal");
+    alert.setHeaderText(null);
+    alert.initOwner(root.getScene().getWindow());
+
+    Optional<ButtonType> result = alert.showAndWait();
+
+    if (result.isPresent() && result.get() == removeButton) {
+      model.removeFriend(state.getSelectedFriend());
+      state.setSelectedFriend(null);
+      viewHandler.openView("friendListView");
+    }
+  }
+
+  public void editUsernamePressed(){
+    purpose = "edit";
+    FriendViewState friendState = new FriendViewState();
+    friendState.setSelectedFriend(state.getSelectedFriend());
+    viewHandler.openView("addFriendView");
+  }
+
+  public void removeRecordPressed(int index){
     state.getSelectedFriend().getRecords().remove(index);
     reset();
   }
 
-  public void edit(int index){
+  public void editRecordPressed(int index){
     RecordViewState recordState = new RecordViewState();
     purpose = "edit";
     recordState.setSelectedFriendName(state.getSelectedFriend().getUsername());
@@ -78,13 +104,6 @@ public class FriendDetailsViewController {
     RecordViewState recordstate = new RecordViewState();
     recordstate.setSelectedFriendName(state.getSelectedFriend().getUsername());
     viewHandler.openView("addRecordView");
-  }
-
-  public void editUsernamePressed(){
-    purpose = "edit";
-    FriendViewState friendState = new FriendViewState();
-    friendState.setSelectedFriend(state.getSelectedFriend());
-    viewHandler.openView("addFriendView");
   }
 
   public void backPressed(ActionEvent actionEvent) {

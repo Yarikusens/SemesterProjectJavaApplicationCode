@@ -28,6 +28,11 @@
                     <children>
                         <HBox alignment="TOP_RIGHT" prefHeight="19.0" prefWidth="258.0">
                             <children>
+                        <Button mnemonicParsing="false" onAction="#removeFriendPressed" text="Delete user">
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </Button>
                                 <Button alignment="CENTER_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editUsernamePressed" text="Edit username">
                                     <HBox.margin>
                                         <Insets />
@@ -59,7 +64,7 @@
             <children>
                 <HBox alignment="CENTER" prefHeight="45.0" prefWidth="200.0">
                     <children>
-                        <Button mnemonicParsing="false" text="Go back" onAction="#backPressed">
+                        <Button mnemonicParsing="false" onAction="#backPressed" text="Go back">
                             <HBox.margin>
                                 <Insets />
                             </HBox.margin>
