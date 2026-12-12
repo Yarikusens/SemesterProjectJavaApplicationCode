@@ -6,7 +6,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox prefHeight="620.0" prefWidth="843.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ContentListViewController">
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="620.0" prefWidth="843.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ContentListViewController">
     <children>
         <HBox alignment="CENTER" prefHeight="2.0" prefWidth="582.0">
             <children>
@@ -64,9 +66,9 @@
         </HBox>
         <TableView fx:id="contentTable" prefHeight="1080.0" prefWidth="1920.0">
             <columns>
-                <TableColumn fx:id="titleColumn" prefWidth="75.0" text="Friends" />
-                <TableColumn fx:id="categoryColumn" prefWidth="75.0" />
-                <TableColumn fx:id="genresColumn" prefWidth="75.0" />
+                <TableColumn fx:id="titleColumn" prefWidth="75.0" text="Title" />
+                <TableColumn fx:id="categoryColumn" prefWidth="75.0" text="Category" />
+                <TableColumn fx:id="genresColumn" prefWidth="75.0" text="Genres" />
                 <TableColumn fx:id="averageRatingColumn" prefWidth="75.0" text="Average rating" />
             </columns>
             <columnResizePolicy>
