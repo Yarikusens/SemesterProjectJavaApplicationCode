@@ -65,7 +65,7 @@
                         </TextField>
                      </children>
                   </HBox>
-                  <VBox prefHeight="111.0" prefWidth="186.0">
+                  <VBox fx:id="categoryBox" prefHeight="111.0" prefWidth="186.0">
                      <children>
                         <Label text="Category:">
                            <VBox.margin>

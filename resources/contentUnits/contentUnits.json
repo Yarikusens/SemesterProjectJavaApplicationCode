@@ -56,6 +56,14 @@
         10
       ],
       "class-type": "Series"
+    },
+    {
+      "numberOfPages": 0,
+      "title": "Arrival",
+      "author": "Unknown",
+      "genres": [],
+      "ratings": [],
+      "class-type": "Book"
     }
   ]
 }

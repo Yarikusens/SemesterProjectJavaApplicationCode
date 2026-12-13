@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox minHeight="225.0" minWidth="450.0" prefHeight="226.0" prefWidth="451.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ContentUnitDetailsController">
+<VBox minHeight="225.0" minWidth="450.0" prefHeight="247.0" prefWidth="451.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ContentUnitDetailsViewController">
    <children>
       <HBox alignment="CENTER" prefHeight="26.0" prefWidth="600.0">
          <children>
@@ -68,6 +68,11 @@
             <Insets bottom="10.0" left="10.0" />
          </VBox.margin>
       </Label>
+      <HBox alignment="CENTER" prefHeight="11.0" prefWidth="451.0">
+         <children>
+            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="958.0" text="Error: " textAlignment="CENTER" textFill="RED" />
+         </children>
+      </HBox>
       <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
             <Button minWidth="45.0" mnemonicParsing="false" onAction="#backPressed" text="Back">

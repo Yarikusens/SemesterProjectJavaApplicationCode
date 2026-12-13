@@ -5,30 +5,44 @@ import javafx.collections.ObservableList;
 import model.CollectionModel;
 import model.ContentUnit;
 
+import java.util.ArrayList;
+
 public class ContentUnitListViewModel
 {
-  CollectionModel model;
+  private CollectionModel model;
 
-  private ObservableList<ContentUnitViewModel> list;
+  private ObservableList<ContentUnitViewModel> displayedList;
+  private ArrayList<ContentUnit> listOfAll;
 
   public ContentUnitListViewModel(CollectionModel model)
   {
     this.model = model;
-    this.list = FXCollections.observableArrayList();
+    this.displayedList = FXCollections.observableArrayList();
+    this.listOfAll = model.getCollection().getAllContentUnits().getContentUnits();
     update();
   }
 
   public ObservableList<ContentUnitViewModel> getList()
   {
-    return list;
+    return displayedList;
   }
 
   public void update()
   {
-    list.clear();
-    for (ContentUnit grade : model.getCollection().getAllContentUnits().getContentUnits())
+    displayedList.clear();
+    for (ContentUnit contentUnit : listOfAll)
     {
-      list.add(new ContentUnitViewModel(grade));
+      displayedList.add(new ContentUnitViewModel(contentUnit));
+    }
+  }
+
+  public void searchAfter(String prompt)
+  {
+    displayedList.clear();
+    for (ContentUnit contentUnit : listOfAll)
+    {
+      if (contentUnit.getTitle().contains(prompt))
+        displayedList.add(new ContentUnitViewModel(contentUnit));
     }
   }
 }

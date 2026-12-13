@@ -57,10 +57,6 @@ import model.Friend;
         else
         {
           Friend selected = state.getSelectedFriend();
-          // (note for myself) editFriend() does not check for duplicates, so it is checked here
-          for (Friend other : model.getCollection().getAllFriends().getFriends())
-            if (other != selected && other.getUsername().equals(friend.getUsername()))
-              throw new IllegalArgumentException("Name has to be unique!");
           model.editFriend(selected, friend);
         }
         viewHandler.openView("friendListView");

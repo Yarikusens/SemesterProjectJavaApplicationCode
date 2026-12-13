@@ -15,7 +15,7 @@ public class AddRecordViewController
   @FXML private TextField watchDateField;
   @FXML private Label headerLabel;
   @FXML private TextField ratingField;
-  @FXML private TextField reviewField;
+  @FXML private TextArea reviewField;
   @FXML private Text displayContent;
   @FXML private Label errorLabel;
 
@@ -32,16 +32,36 @@ public class AddRecordViewController
     this.model = model;
     this.state = state;
     this.purpose = purpose;
-    this.reset();
 
     if (purpose.equals("edit"))
     {
       headerLabel.setText("Edit record");
       watchDateField.setText(state.getSelectedRecord().getWatchDateToString());
-      reviewField.setText(state.getSelectedRecord().getReview());
       ratingField.setText(state.getSelectedRecord().getRatingToString());
+      reviewField.setText(state.getSelectedRecord().getReview());
+      displayContent.setText(state.getSelectedRecord().getContentUnit().getTitle());
+      errorLabel.setText("");
 
+      state.setSelectedContentUnit(state.getSelectedRecord().getContentUnit());
     }
+    else if (purpose.equals("contentUnitIsChosenToEdit"))
+    {
+      watchDateField.setText(state.getEnteredValuesToAdd()[0]);
+      ratingField.setText(state.getEnteredValuesToAdd()[1]);
+      reviewField.setText(state.getEnteredValuesToAdd()[2]);
+      displayContent.setText(state.getSelectedContentUnit().getTitle());
+      errorLabel.setText("");
+    }
+    else if (purpose.equals("contentUnitIsChosenToAdd"))
+    {
+      watchDateField.setText(state.getEnteredValuesToAdd()[0]);
+      ratingField.setText(state.getEnteredValuesToAdd()[1]);
+      reviewField.setText(state.getEnteredValuesToAdd()[2]);
+      displayContent.setText(state.getSelectedContentUnit().getTitle());
+      errorLabel.setText("");
+    }
+    else
+      this.reset();
   }
 
 
@@ -53,6 +73,7 @@ public class AddRecordViewController
     ratingField.setText("");
     errorLabel.setText("");
     displayContent.setText("");
+    state.setSelectedContentUnit(null);
   }
 
   public Region getRoot()
@@ -64,16 +85,21 @@ public class AddRecordViewController
   {
     try
     {
+      if (ratingField.getText().isBlank() || reviewField.getText().isBlank()
+          || watchDateField.getText().isBlank() || state.getSelectedContentUnit() == null)
+        throw new IllegalArgumentException("All the fields are mandatory!");
       String review = reviewField.getText();
       int rating = Integer.parseInt(ratingField.getText());
       Date watchDate = getSelectedWatchDate();
-      ContentUnit contentUnit = null;
 
-      if (purpose.equals("add"))
-        model.registerRecordToAFriend(new Record(review, rating, watchDate, state.getSelectedRecord().getContentUnit()), state.getSelectedFriendName());
-      else
-        model.editRecordOnFriend(state.getSelectedRecord(), new Record(review, rating, watchDate, state.getSelectedRecord().getContentUnit()), state.getSelectedFriendName());
-      viewHandler.openView("FriendsDetailsView");
+      if (purpose.equals("add") || purpose.equals("contentUnitIsChosenToAdd"))
+        model.registerRecordToAFriend(new Record(review, rating, watchDate, state.getSelectedContentUnit()), state.getSelectedFriendName());
+      else if (purpose.equals("edit") || purpose.equals("contentUnitIsChosenToEdit"))
+        model.editRecordOnFriend(state.getSelectedRecord(), new Record(review, rating, watchDate, state.getSelectedContentUnit()), state.getSelectedFriendName());
+
+      this.reset();
+
+      viewHandler.openView("friendDetailsView");
     }
     catch (NumberFormatException e)
     {
@@ -101,4 +127,17 @@ public class AddRecordViewController
     return new Date(Integer.parseInt(numbers[0]), Integer.parseInt(numbers[1]), Integer.parseInt(numbers[2]));
   }
 
+  public void addContentPressed(ActionEvent actionEvent)
+  {
+    state.setEnteredValuesToAdd(new String[] {watchDateField.getText(), ratingField.getText(), reviewField.getText()});
+    if (purpose.equals("add") || purpose.equals("contentUnitIsChosenToAdd"))
+      viewHandler.openView("contentUnitListView", "chooseContentUnitForRecordToAdd");
+    else if (purpose.equals("edit") || purpose.equals("contentUnitIsChosenToEdit"))
+      viewHandler.openView("contentUnitListView", "chooseContentUnitForRecordToEdit");
+  }
+
+  public void setWatchDateTodayPressed(ActionEvent actionEvent)
+  {
+    watchDateField.setText(Date.now().toString());
+  }
 }

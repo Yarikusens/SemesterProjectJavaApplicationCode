@@ -38,6 +38,7 @@ class FriendListTest
     assertThrows(IllegalArgumentException.class, () -> friendList.getFriendByName(null));
     assertThrows(IllegalArgumentException.class, () -> friendList.getFriendByName(""));
     assertThrows(IllegalArgumentException.class, () -> friendList.getFriendByName(" "));
+    assertThrows(IllegalArgumentException.class, () -> friendList.getFriendByName("Bob"));
   }
 
   @Test void addFriendTest()
@@ -87,8 +88,13 @@ class FriendListTest
     Friend friend2 = new Friend("Vladislav");
 
     assertThrows(IllegalArgumentException.class, () -> friendList.editFriend(null, friend2));
+    assertThrows(IllegalArgumentException.class, () -> friendList.editFriend(friend1, null));
+    assertThrows(IllegalArgumentException.class, () -> friendList.editFriend(friend2, new Friend("Bob")));
 
     assertDoesNotThrow(() -> friendList.editFriend(friend1, friend2));
     assertEquals(new Friend("Vladislav"), friendList.getFriend(0));
+
+    friendList.addFriend(new Friend("Bob"));
+    assertThrows(IllegalArgumentException.class, () -> friendList.editFriend(friend1, new Friend("Bob")));
   }
 }

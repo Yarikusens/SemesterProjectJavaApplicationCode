@@ -69,7 +69,7 @@ class RecordTest
     assertEquals("12.11.2021", record.getWatchDate().toString());
     assertEquals("Title: Harry Potter\n" + "Author: Unknown\n"
         + "Production Date: Unknown\n" + "Genres: Unknown\n"
-        + "Average rating: Not rated yet\n" + "Type: Book\n"
+        + "Average rating: 5.0\n" + "Type: Book\n"
         + "Number of pages: Unknown", record.getContentUnit().toString());
   }
 

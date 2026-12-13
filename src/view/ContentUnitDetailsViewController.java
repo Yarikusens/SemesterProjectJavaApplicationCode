@@ -11,9 +11,8 @@ import model.*;
 
 import java.util.Optional;
 
-public class ContentUnitDetailsController
+public class ContentUnitDetailsViewController
 {
-
   @FXML private Label titleLabel;
   @FXML private Label authorLabel;
   @FXML private Label averageRatingLabel;
@@ -22,6 +21,7 @@ public class ContentUnitDetailsController
   @FXML private Label dateOfProductionLabel;
   @FXML private Label optionalFieldLabel1;
   @FXML private Label optionalFieldLabel2;
+  @FXML private Label errorLabel;
 
   private Region root;
   private ViewHandler viewHandler;
@@ -70,6 +70,7 @@ public class ContentUnitDetailsController
         optionalFieldLabel2.setText("Best song: " + ((Musical)contentUnitViewState.getSelectedContentUnit()).getBestSongTitle());
         break;
     }
+    errorLabel.setText("");
   }
 
   public void backPressed(ActionEvent actionEvent)
@@ -91,9 +92,16 @@ public class ContentUnitDetailsController
 
     if (result.isPresent() && result.get() == removeButton)
     {
-      model.removeContentUnit(contentUnitViewState.getSelectedContentUnit());
-      contentUnitViewState.setSelectedContentUnit(null);
-      viewHandler.openView("contentUnitListView");
+      try
+      {
+        model.removeContentUnit(contentUnitViewState.getSelectedContentUnit());
+        contentUnitViewState.setSelectedContentUnit(null);
+        viewHandler.openView("contentUnitListView");
+      }
+      catch (Exception exception)
+      {
+        errorLabel.setText(exception.getMessage());
+      }
     }
   }
 

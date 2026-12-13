@@ -17,6 +17,7 @@ public class AddContentUnitViewController
   @FXML private TextField authorField;
   @FXML private TextField productionDateField;
   @FXML private VBox genresGroup;
+  @FXML private VBox categoryBox;
   @FXML private ToggleGroup categoryGroup;
   @FXML private RadioButton bookToggle;
   @FXML private RadioButton seriesToggle;
@@ -43,48 +44,6 @@ public class AddContentUnitViewController
     this.purpose = purpose;
     this.addListenerForCategories();
     this.reset();
-
-    if (purpose.equals("edit"))
-    {
-      headerLabel.setText("Edit content");
-      titleField.setText(state.getSelectedContentUnit().getTitle());
-      authorField.setText(state.getSelectedContentUnit().getAuthor());
-      productionDateField.setText(state.getSelectedContentUnit().getProductionDateToString());
-      ArrayList<Genre> unitGenres = state.getSelectedContentUnit().getGenres();
-      for (Node node : genresGroup.getChildren())
-        if (node instanceof CheckBox checkBox)
-        {
-          Genre genre = Genre.fromLabel(checkBox.getText());
-          checkBox.setSelected(unitGenres != null && unitGenres.contains(genre));
-        }
-      switch (state.getSelectedContentUnit().getType())
-      {
-        case "Book":
-          bookToggle.setSelected(true);
-          optionalField1Label.setText("Number of pages: ");
-          optionalField1.setText(((Book) state.getSelectedContentUnit()).getNumberOfPagesToString());
-          break;
-        case "Series":
-          seriesToggle.setSelected(true);
-          optionalField1Label.setText("Number of seasons: ");
-          optionalField1.setText(((Series) state.getSelectedContentUnit()).getNumberOfSeasonsToString());
-          break;
-        case "Film":
-          filmToggle.setSelected(true);
-          optionalField1Label.setText("Length: ");
-          optionalField1.setText(((Film) state.getSelectedContentUnit()).getLengthToString());
-          break;
-        case "Musical":
-          musicalToggle.setSelected(true);
-          optionalField1Label.setText("Length: ");
-          optionalField1.setText(((Musical) state.getSelectedContentUnit()).getLengthToString());
-          optionalField2Label.setText("Best song: ");
-          optionalField2Label.setVisible(true);
-          optionalField2.setText(((Musical) state.getSelectedContentUnit()).getBestSongTitle());
-          optionalField2.setVisible(true);
-          break;
-      }
-    }
   }
 
   private void addListenerForCategories() // the first line is done by ai. If you selected a category, proper fields are shown and available to fill
@@ -134,12 +93,56 @@ public class AddContentUnitViewController
     optionalField2Label.setVisible(false);
     errorLabel.setText("");
 
+    categoryBox.setVisible(true);
     categoryGroup.selectToggle(null);
     bookToggle.setSelected(true);
 
     for (Node node : genresGroup.getChildren())
       if (node instanceof CheckBox checkBox)
         checkBox.setSelected(false);
+
+    if (purpose.equals("edit"))
+    {
+      headerLabel.setText("Edit content");
+      titleField.setText(state.getSelectedContentUnit().getTitle());
+      authorField.setText(state.getSelectedContentUnit().getAuthor());
+      productionDateField.setText(state.getSelectedContentUnit().getProductionDateToString());
+      categoryBox.setVisible(false);
+      ArrayList<Genre> unitGenres = state.getSelectedContentUnit().getGenres();
+      for (Node node : genresGroup.getChildren())
+        if (node instanceof CheckBox checkBox)
+        {
+          Genre genre = Genre.fromLabel(checkBox.getText());
+          checkBox.setSelected(unitGenres != null && unitGenres.contains(genre));
+        }
+      switch (state.getSelectedContentUnit().getType())
+      {
+        case "Book":
+          bookToggle.setSelected(true);
+          optionalField1Label.setText("Number of pages: ");
+          optionalField1.setText(((Book) state.getSelectedContentUnit()).getNumberOfPagesToString());
+          break;
+        case "Series":
+          seriesToggle.setSelected(true);
+          optionalField1Label.setText("Number of seasons: ");
+          optionalField1.setText(((Series) state.getSelectedContentUnit()).getNumberOfSeasonsToString());
+          break;
+        case "Film":
+          filmToggle.setSelected(true);
+          optionalField1Label.setText("Length: ");
+          optionalField1.setText(((Film) state.getSelectedContentUnit()).getLengthToString());
+          break;
+        case "Musical":
+          musicalToggle.setSelected(true);
+          optionalField1Label.setText("Length: ");
+          optionalField1.setText(((Musical) state.getSelectedContentUnit()).getLengthToString());
+          optionalField2Label.setText("Best song: ");
+          optionalField2Label.setVisible(true);
+          optionalField2.setText(((Musical) state.getSelectedContentUnit()).getBestSongTitle());
+          optionalField2.setVisible(true);
+          break;
+      }
+    }
   }
 
   public Region getRoot()
@@ -156,14 +159,16 @@ public class AddContentUnitViewController
       Date productionDate = getSelectedProductionDate();
       ArrayList<Genre> genres = getSelectedGenres();
       ContentUnit contentUnit = null;
+
+      String value = optionalField1.getText();
       switch (getSelectedCategory())
       {
         case "Book":
-          int numberOfPages = Integer.parseInt(optionalField1.getText());
+          int numberOfPages = value.isBlank() || value.equals("Unknown") ? 0 : Integer.parseInt(value);
           contentUnit = new Book(title, author, productionDate, genres, numberOfPages);
           break;
         case "Series":
-          int numberOfSeasons = Integer.parseInt(optionalField1.getText());
+          int numberOfSeasons = value.isBlank() || value.equals("Unknown") ? 0 : Integer.parseInt(value);
           contentUnit = new Series(title, author, productionDate, genres, numberOfSeasons);
           break;
         case "Film":
@@ -178,10 +183,14 @@ public class AddContentUnitViewController
       }
 
       if (purpose.equals("add"))
+      {
         model.registerContentUnit(contentUnit);
-      else
+        viewHandler.openView("contentUnitListView");
+      }
+      else{
         model.editContentUnit(state.getSelectedContentUnit(), contentUnit);
-      viewHandler.openView("contentUnitListView");
+        viewHandler.openView("contentUnitDetailsView");
+      }
     }
     catch (NumberFormatException e)
     {
@@ -203,7 +212,7 @@ public class AddContentUnitViewController
 
   private Date getSelectedProductionDate()
   {
-    if (productionDateField.getText() == null || productionDateField.getText().isBlank()) {
+    if (productionDateField.getText() == null || productionDateField.getText().isBlank() || productionDateField.getText().equals("Unknown")) {
       return null;
     }
     String[] numbers = productionDateField.getText().trim().split("\\.");
@@ -214,7 +223,7 @@ public class AddContentUnitViewController
 
   private Time getSelectedLength()
   {
-    if (optionalField1.getText() == null || optionalField1.getText().isBlank()) {
+    if (optionalField1.getText() == null || optionalField1.getText().isBlank() || optionalField1.getText().equals("Unknown")) {
       return null;
     }
     try

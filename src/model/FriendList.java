@@ -48,7 +48,7 @@ public class FriendList
       throw new IllegalArgumentException("Friend cannot be null!");
     }
     for (Friend friendInList : friends)
-      if (friend.getUsername().equals(friendInList.getUsername()))
+      if (friendInList.getUsername().equals(friend.getUsername()))
         throw new IllegalArgumentException("Name has to be unique!");
     friends.add(friend);
   }
@@ -65,12 +65,22 @@ public class FriendList
     if (oldVersion == null)
       throw new IllegalArgumentException("OldVersion cannot be null!");
 
-    for (Friend friendOnStep : friends)
-      if (friendOnStep.getUsername().equals(oldVersion.getUsername()))
-      {
-        friendOnStep.edit(newVersion);
-        return;
-      }
-    throw new IllegalArgumentException("OldVersion has not been found!");
+    if (newVersion == null)
+      throw new IllegalArgumentException("NewVersion cannot be null!");
+
+    Friend friendToEdit = null;
+    for (Friend friendInList : friends)
+    {
+      if (friendInList.getUsername().equals(oldVersion.getUsername()))
+        friendToEdit = friendInList;
+
+      if ((!friendInList.equals(oldVersion)) && friendInList.getUsername().equals(newVersion.getUsername()))
+        throw new IllegalArgumentException("Name has to be unique!");
+    }
+
+    if (friendToEdit == null)
+      throw new IllegalArgumentException("OldVersion has not been found in the list!");
+
+    friendToEdit.edit(newVersion);
   }
 }

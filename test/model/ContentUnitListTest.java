@@ -31,11 +31,14 @@ class ContentUnitListTest
 
     ContentUnit unit1 = new Book("Hobbit");
     ContentUnit unit2 = new Book("Harry Potter");
+    ContentUnit unit3 = new Book("Harry Potter");
 
     assertThrows(IllegalArgumentException.class, () -> contentUnitList.addContentUnit(null));
 
     assertDoesNotThrow(() -> contentUnitList.addContentUnit(unit1));
     assertDoesNotThrow(() -> contentUnitList.addContentUnit(unit2));
+
+    assertThrows(IllegalArgumentException.class, () -> contentUnitList.addContentUnit(unit3));
 
     assertEquals(unit1, contentUnitList.getContentUnit(0));
     assertEquals(unit2, contentUnitList.getContentUnit(1));
@@ -67,8 +70,10 @@ class ContentUnitListTest
     ContentUnit unit1 = new Book("Hobbit");
     contentUnitList.addContentUnit(unit1);
     ContentUnit unit2 = new Book("Harry Potter");
+    ContentUnit unit3 = new Book("Parry Hotter");
 
     assertThrows(IllegalArgumentException.class, () -> contentUnitList.editContentUnit(null, unit2));
+    assertThrows(IllegalArgumentException.class, () -> contentUnitList.editContentUnit(unit2, unit3));
 
     assertDoesNotThrow(() -> contentUnitList.editContentUnit(unit1, unit2));
     assertEquals(new Book("Harry Potter"), contentUnitList.getContentUnit(0));

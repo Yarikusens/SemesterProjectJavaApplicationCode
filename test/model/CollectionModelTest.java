@@ -92,6 +92,11 @@ class CollectionModelTest
 
     assertDoesNotThrow(() -> model.removeContentUnit(new Book("Harry Potter")));
     assertEquals(0, model.getCollection().getAllContentUnits().getSize());
+
+    model.registerContentUnit(new Book("Hobbit"));
+    model.registerFriend(new Friend("Bob"));
+    model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
+    assertThrows(IllegalArgumentException.class, () -> model.removeContentUnit(new Book("Hobbit")));
   }
 
   @Test void removeRecordOnFriendTest()

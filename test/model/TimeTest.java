@@ -10,7 +10,9 @@ class TimeTest
     assertThrows(IllegalArgumentException.class, () -> new Time(1, 1, -1));
     assertThrows(IllegalArgumentException.class, () -> new Time(-1, 1, 1));
     assertThrows(IllegalArgumentException.class, () -> new Time(1, -1, 1));
+    assertThrows(IllegalArgumentException.class, () -> new Time(-60));
     assertDoesNotThrow(()-> new Time(1, 1, 1));
+    assertDoesNotThrow(()-> new Time(60));
   }
 
   @Test void timeAbove59Validation(){

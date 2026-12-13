@@ -86,10 +86,14 @@ public class Record
       throw new IllegalArgumentException("newVersion cannot be null");
     }
 
+    contentUnit.removeRating(rating);
+
     setReview(newVersion.getReview());
     setRating(newVersion.getRating());
     setWatchDate(newVersion.getWatchDate());
     setContentUnit(newVersion.getContentUnit());
+
+    contentUnit.addRating(rating);
   }
 
   @Override

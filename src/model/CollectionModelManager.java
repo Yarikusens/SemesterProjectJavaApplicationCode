@@ -42,7 +42,6 @@ public class CollectionModelManager implements CollectionModel
     }
   }
 
-  @Override
   public void saveData()
   {
     try
@@ -92,6 +91,10 @@ public class CollectionModelManager implements CollectionModel
 
   public void removeContentUnit(ContentUnit contentUnit)
   {
+    for (Friend friend : collection.getAllFriends().getFriends())
+      for (Record record : friend.getRecords())
+        if (record.getContentUnit().equals(contentUnit))
+          throw new IllegalArgumentException("This record is a part of someone's record!");
     collection.getAllContentUnits().removeContentUnit(contentUnit);
   }
 

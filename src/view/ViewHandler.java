@@ -5,7 +5,6 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import model.CollectionModel;
-import model.ContentUnit;
 
 public class ViewHandler {
   private Scene currentScene;
@@ -16,9 +15,12 @@ public class ViewHandler {
   private RecordViewState recordViewState;
 
   private AddContentUnitViewController addContentUnitViewController;
-  private ContentListViewController contentListViewController;
-  private ContentUnitDetailsController contentUnitDetailsController;
+  private AddFriendViewController addFriendViewController;
   private AddRecordViewController addRecordViewController;
+  private ContentListViewController contentListViewController;
+  private ContentUnitDetailsViewController contentUnitDetailsController;
+  private FriendListViewController friendListViewController;
+  private FriendDetailsViewController friendDetailsViewController;
 
   public ViewHandler(CollectionModel model){
     this.model = model;
@@ -30,8 +32,7 @@ public class ViewHandler {
 
   public void start(Stage primaryStage){
     this.primaryStage = primaryStage;
-    openView("contentUnitListView");
-    //openView("friendListView");
+    openView("friendListView");
   }
 
   public void openView(String id){
@@ -43,15 +44,11 @@ public class ViewHandler {
             title = "Friends";
             break;
           case "friendDetailsView":
-        //    root = friendDetailsView("/FriendDetailsView.fxml");
+            root = loadFriendDetailsView("/FriendDetailsView.fxml");
             title = "Friend Details";
             break;
-          case "comparefriendView":
-      //      root = comparefriendView("/ComparefriendView.fxml");
-            title = "Compare Friends";
-            break;
           case "contentUnitListView" :
-            root = loadContentUnitListView("/ContentListView.fxml");
+            root = loadContentUnitListView("/ContentListView.fxml", "browse");
             title = "Content";
             break;
           case "contentUnitDetailsView":
@@ -77,7 +74,7 @@ public class ViewHandler {
     String title;
     switch(id) {
       case "addFriendView":
-      //  root =  addFriendView("/AddFriendView.fxml", purpose);;
+        root =  loadAddFriendView("/AddFriendView.fxml", purpose);;
         title = purpose.equals("add") ? "Add Friend" : "Edit Friend";
         break;
       case "addRecordView":
@@ -87,6 +84,10 @@ public class ViewHandler {
       case "addContentUnitView":
         root = loadAddContentUnitView("/AddContentUnitView.fxml", purpose);
         title = purpose.equals("add") ? "Add Content" : "Edit Content";
+        break;
+      case "contentUnitListView":
+        root = loadContentUnitListView("/ContentListView.fxml", purpose);
+        title = "Choose content";
         break;
       default:
         root = null;
@@ -102,20 +103,31 @@ public class ViewHandler {
   }
 
 
+
   private Region loadFriendListView(String fxmlFile) {
-    Region root = null;
-    try {
-      FXMLLoader loader = new FXMLLoader();
-      loader.setLocation(getClass().getResource(fxmlFile));
-      root = loader.load();
+    if (friendListViewController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        friendListViewController = loader.getController();
+        friendListViewController.init(this, model, root, friendViewState);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
     }
-    catch (Exception e) {
-      e.printStackTrace();
+    else
+    {
+      friendListViewController.reset();
     }
-    return root;
+    return friendListViewController.getRoot();
   }
 
-  private Region loadContentUnitListView(String fxmlFile)
+  private Region loadContentUnitListView(String fxmlFile, String purpose)
   {
     if (contentListViewController == null)
     {
@@ -125,17 +137,14 @@ public class ViewHandler {
         loader.setLocation(getClass().getResource(fxmlFile));
         Region root = loader.load();
         contentListViewController = loader.getController();
-        contentListViewController.init(this, model, root, contentUnitState);
+        contentListViewController.init(this, model, root, contentUnitState, recordViewState);
       }
       catch (Exception e)
       {
         e.printStackTrace();
       }
     }
-    else
-    {
-      contentListViewController.reset();
-    }
+    contentListViewController.setPurpose(purpose);
     return contentListViewController.getRoot();
   }
 
@@ -163,6 +172,30 @@ public class ViewHandler {
     return contentUnitDetailsController.getRoot();
   }
 
+  private Region loadFriendDetailsView(String fxmlFile)
+  {
+    if (friendDetailsViewController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        friendDetailsViewController = loader.getController();
+        friendDetailsViewController.init(this, model, root, friendViewState, recordViewState);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
+    }
+    else
+    {
+      friendDetailsViewController.reset();
+    }
+    return friendDetailsViewController.getRoot();
+  }
+
   private Region loadAddContentUnitView(String fxmlFile, String purpose)
   {
     try
@@ -188,12 +221,29 @@ public class ViewHandler {
       loader.setLocation(getClass().getResource(fxmlFile));
       Region root = loader.load();
       addRecordViewController = loader.getController();
-      addContentUnitViewController.init(this, model, root, contentUnitState, purpose);
+      addRecordViewController.init(this, model, root, recordViewState, purpose);
     }
     catch (Exception e)
     {
       e.printStackTrace();
     }
-    return addContentUnitViewController.getRoot();
+    return addRecordViewController.getRoot();
+  }
+
+  private Region loadAddFriendView(String fxmlFile, String purpose)
+  {
+    try
+    {
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource(fxmlFile));
+      Region root = loader.load();
+      addFriendViewController = loader.getController();
+      addFriendViewController.init(this, model, root, friendViewState, purpose);
+    }
+    catch (Exception e)
+    {
+      e.printStackTrace();
+    }
+    return addFriendViewController.getRoot();
   }
 }

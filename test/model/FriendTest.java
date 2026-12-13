@@ -98,8 +98,10 @@ class FriendTest
     friend.addRecord(record1);
 
     Record record2 = new Record("Nice title!", 5, new Date(10,5,2020), new Book("Hobbit"));
+    Record record3 = new Record("OTHER REVIEW!", 1, new Date(10,5,2021), new Book("Hobbit1"));
 
     assertThrows(IllegalArgumentException.class, () -> friend.editRecord(null, record2));
+    assertThrows(IllegalArgumentException.class, () -> friend.editRecord(record2, record3));
 
     assertDoesNotThrow(() -> friend.editRecord(record1, record2));
     assertEquals("Nice title!", friend.getRecord(0).getReview());
