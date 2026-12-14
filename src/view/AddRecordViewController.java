@@ -67,7 +67,7 @@ public class AddRecordViewController
 
   public void reset()
   {
-    headerLabel.setText("Add content");
+    headerLabel.setText("Add record");
     watchDateField.setText("");
     reviewField.setText("");
     ratingField.setText("");
