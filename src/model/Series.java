@@ -52,11 +52,12 @@ public class Series extends ContentUnit
   {
     if (newVersion == null)
       throw new IllegalArgumentException("NewVersion cannot be null!");
-
+    if (!(newVersion instanceof Series))
+      throw new IllegalArgumentException("NewVersion is of wrong category!");
     setTitle(newVersion.getTitle());
     setAuthor(newVersion.getAuthor());
     setProductionDate(newVersion.getProductionDate());
-    setGenres(newVersion.getGenres());
+    setGenres(new ArrayList<>(newVersion.getGenres()));
     setNumberOfSeasons(((Series)newVersion).getNumberOfSeasons());
   }
 

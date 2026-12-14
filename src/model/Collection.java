@@ -29,5 +29,15 @@ public class Collection
   public void setAllContentUnits(ContentUnitList contentUnitList)
   {
     this.allContentUnits = contentUnitList;
+    
+    // To avoid copies of contentUnits given by saved records and contentUnitList
+    for (Friend friend : allFriends.getFriends())
+      for (Record record : friend.getRecords())
+        for (ContentUnit contentUnit : allContentUnits.getContentUnits())
+          if (record.getContentUnit().equals(contentUnit))
+          {
+            record.setContentUnit(contentUnit);
+            break;
+          }
   }
 }

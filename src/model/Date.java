@@ -32,7 +32,7 @@ public class Date
     if (day > 28 && month == 2 && !((year % 4 == 0) && (year % 100 != 0) || (year % 400 == 0)))
       throw new IllegalArgumentException("February cannot have more than 28 days in a non-leap year!");
     if (day > 30 && (month == 4 || month == 6 || month == 9 || month == 11))
-      throw new IllegalArgumentException("This month has only 29 days!");
+      throw new IllegalArgumentException("This month has only 30 days!");
 
     if (LocalDate.now().isBefore(LocalDate.of(year, month, day)))
       throw new IllegalArgumentException("Day cannot be in the future");

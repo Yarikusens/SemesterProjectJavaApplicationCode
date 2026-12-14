@@ -4,15 +4,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.CollectionModel;
 import model.ContentUnit;
+import model.Friend;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ContentUnitListViewModel
 {
   private CollectionModel model;
 
   private ObservableList<ContentUnitViewModel> displayedList;
-  private ArrayList<ContentUnit> listOfAll;
+  private List<ContentUnit> listOfAll;
 
   public ContentUnitListViewModel(CollectionModel model)
   {
@@ -29,20 +31,22 @@ public class ContentUnitListViewModel
 
   public void update()
   {
-    displayedList.clear();
-    for (ContentUnit contentUnit : listOfAll)
+    ArrayList<ContentUnitViewModel> newItems = new ArrayList<>();
+    for (ContentUnit contentUnit : model.getCollection().getAllContentUnits().getContentUnits())
     {
-      displayedList.add(new ContentUnitViewModel(contentUnit));
+      newItems.add(new ContentUnitViewModel(contentUnit));
     }
+    displayedList.setAll(newItems);
   }
 
   public void searchAfter(String prompt)
   {
-    displayedList.clear();
-    for (ContentUnit contentUnit : listOfAll)
+    ArrayList<ContentUnitViewModel> newItems = new ArrayList<>();
+    for (ContentUnit contentUnit : model.getCollection().getAllContentUnits().getContentUnits())
     {
       if (contentUnit.getTitle().contains(prompt))
-        displayedList.add(new ContentUnitViewModel(contentUnit));
+        newItems.add(new ContentUnitViewModel(contentUnit));
     }
+    displayedList.setAll(newItems);
   }
 }

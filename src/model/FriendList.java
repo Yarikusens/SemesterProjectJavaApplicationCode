@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class FriendList
 {
@@ -11,9 +12,9 @@ public class FriendList
     this.friends= new ArrayList<Friend>();
   }
 
-  public ArrayList<Friend> getFriends()
+  public List<Friend> getFriends()
   {
-    return friends;
+    return List.copyOf(friends);
   }
 
   public Friend getFriend(int index)
@@ -58,6 +59,13 @@ public class FriendList
     if(friend==null){
       throw new IllegalArgumentException("Friend cannot be null!");
     }
+    for (Friend friendInList : friends)
+      if (friendInList.equals(friend))
+      {
+        for (Record record : friendInList.getRecords())
+          friendInList.removeRecord(record);
+        break;
+      }
     friends.remove(friend);
   }
 

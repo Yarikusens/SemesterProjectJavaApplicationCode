@@ -3,6 +3,7 @@ package model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class ContentUnit {
   private String title;
@@ -44,8 +45,8 @@ public abstract class ContentUnit {
     return productionDate == null ? "Unknown" : productionDate.toString();
   }
 
-  public ArrayList<Genre> getGenres(){
-    return genres;
+  public List<Genre> getGenres(){
+    return List.copyOf(genres);
   }
 
   public String getGenresToString()

@@ -20,25 +20,16 @@ public class CollectionModelManager implements CollectionModel
 
       if (loadedFriendList == null || loadedContentUnitList == null)
       {
-        //System.out.println("No save was found, so new collection is created. ");
+        //System.out.println("No save was found, new collection is created. ");
         return;
       }
-
-      for (Friend friend : loadedFriendList.getFriends())
-        for (Record record : friend.getRecords())
-          for (ContentUnit contentUnit : loadedContentUnitList.getContentUnits())
-            if (record.getContentUnit().equals(contentUnit))
-            {
-              record.setContentUnit(contentUnit);
-              break;
-            }
 
       collection.setAllFriends(loadedFriendList);
       collection.setAllContentUnits(loadedContentUnitList);
     }
     catch (PersistenceException e)
     {
-      //System.out.println("No save was found, so new collection is created. ");
+      //System.out.println("No save was found, new collection is created. ");
     }
   }
 

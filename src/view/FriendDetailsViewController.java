@@ -80,7 +80,7 @@ public class FriendDetailsViewController {
     if (result.isPresent() && result.get() == removeButton) {
       model.removeFriend(friendState.getSelectedFriend());
       friendState.setSelectedFriend(null);
-      viewHandler.openView("friendListView");
+      viewHandler.openView("friendListView", "browse");
     }
   }
 

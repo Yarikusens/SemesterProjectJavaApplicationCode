@@ -1,5 +1,6 @@
 package model;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ContentUnitList {
   private ArrayList<ContentUnit> contentUnits;
@@ -17,9 +18,9 @@ public class ContentUnitList {
     return contentUnits.get(index);
   }
 
-  public ArrayList<ContentUnit> getContentUnits()
+  public List<ContentUnit> getContentUnits()
   {
-    return contentUnits;
+    return List.copyOf(contentUnits);
   }
 
   public int getSize()
@@ -45,6 +46,9 @@ public class ContentUnitList {
   public void editContentUnit(ContentUnit oldVersion, ContentUnit newVersion){
     if (oldVersion == null)
       throw new IllegalArgumentException("OldVersion cannot be null!");
+    for (ContentUnit unitInList : contentUnits)
+      if (unitInList.equals(newVersion))
+        throw new IllegalArgumentException("The content unit is already in the list! ");
 
     for (ContentUnit unitOnStep : contentUnits)
       if (unitOnStep.equals(oldVersion))

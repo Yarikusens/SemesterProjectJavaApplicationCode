@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Friend
 {
@@ -27,9 +28,9 @@ public class Friend
     this.username = username;
   }
 
-  public ArrayList<Record> getRecords()
+  public List<Record> getRecords()
   {
-    return records;
+    return List.copyOf(records);
   }
 
   public Record getRecord(int index)

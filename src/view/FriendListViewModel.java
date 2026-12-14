@@ -1,20 +1,19 @@
 package view;
 
-import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Collection;
 import model.CollectionModel;
 import model.ContentUnit;
 import model.Friend;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class FriendListViewModel
 {
   private CollectionModel model;
   private ObservableList<FriendViewModel> displayedList;
-  private ArrayList<Friend> listOfAll;
+  private List<Friend> listOfAll;
 
   public FriendListViewModel(CollectionModel model)
   {
@@ -30,7 +29,7 @@ public class FriendListViewModel
 
   public void update()
   {
-      ArrayList<FriendViewModel> newItems = new ArrayList<>();
+    ArrayList<FriendViewModel> newItems = new ArrayList<>();
       for (Friend friend : model.getCollection().getAllFriends().getFriends())
       {
         newItems.add(new FriendViewModel(friend));
@@ -40,11 +39,12 @@ public class FriendListViewModel
 
   public void searchAfter(String prompt)
   {
-    displayedList.clear();
-    for (Friend friend : listOfAll)
+    ArrayList<FriendViewModel> newItems = new ArrayList<>();
+    for (Friend friend : model.getCollection().getAllFriends().getFriends())
     {
       if (friend.getUsername().contains(prompt))
-        displayedList.add(new FriendViewModel(friend));
+        newItems.add(new FriendViewModel(friend));
     }
+    displayedList.setAll(newItems);
   }
 }

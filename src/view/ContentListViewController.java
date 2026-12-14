@@ -53,7 +53,7 @@ public class ContentListViewController
       return row;
     });
 
-    reset();
+    this.reset();
   }
 
   public void setPurpose(String purpose)

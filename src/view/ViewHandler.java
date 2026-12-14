@@ -50,6 +50,10 @@ public class ViewHandler {
             root = loadContentUnitListView("/ContentListView.fxml", "browse");
             title = "Content";
             break;
+          case "friendListView":
+            root = loadFriendListView("/FriendListView.fxml", "browse");
+            title = "Choose friend";
+            break;
           case "contentUnitDetailsView":
             root = loadContentUnitDetailsView("/ContentUnitDetailsView.fxml");
             title = "Content Details";
@@ -94,7 +98,7 @@ public class ViewHandler {
         break;
       case "friendListView":
         root = loadFriendListView("/FriendListView.fxml", purpose);
-        title = "Friends";
+        title = "Choose friend";
         break;
       default:
         root = null;

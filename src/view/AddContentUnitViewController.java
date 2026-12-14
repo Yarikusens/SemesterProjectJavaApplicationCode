@@ -9,6 +9,7 @@ import javafx.scene.layout.VBox;
 import model.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class AddContentUnitViewController
 {
@@ -108,7 +109,7 @@ public class AddContentUnitViewController
       authorField.setText(state.getSelectedContentUnit().getAuthor());
       productionDateField.setText(state.getSelectedContentUnit().getProductionDateToString());
       categoryBox.setVisible(false);
-      ArrayList<Genre> unitGenres = state.getSelectedContentUnit().getGenres();
+      List<Genre> unitGenres = state.getSelectedContentUnit().getGenres();
       for (Node node : genresGroup.getChildren())
         if (node instanceof CheckBox checkBox)
         {
