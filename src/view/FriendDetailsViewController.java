@@ -26,13 +26,15 @@ public class FriendDetailsViewController {
   private CollectionModel model;
   private FriendViewState friendState;
   private RecordViewState recordState;
+  private CompareFriendsViewState compareFriendsViewState;
 
-  public void init(ViewHandler viewHandler, CollectionModel model, Region root, FriendViewState friendState, RecordViewState recordState) {
+  public void init(ViewHandler viewHandler, CollectionModel model, Region root, FriendViewState friendState, RecordViewState recordState, CompareFriendsViewState compareFriendsViewState) {
     this.root = root;
     this.viewHandler = viewHandler;
     this.model = model;
     this.friendState = friendState;
     this.recordState = recordState;
+    this.compareFriendsViewState = compareFriendsViewState;
     this.reset();
   }
 
@@ -41,8 +43,7 @@ public class FriendDetailsViewController {
     recordState.setSelectedFriendName(friend.getUsername());
     headerLabel.setText(friend.getUsername());
 
-    contentVBox.getChildren().setAll(
-        friend.getRecords().stream().map(this::createRecordNode).toList());
+    contentVBox.getChildren().setAll(friend.getRecords().stream().map(this::createRecordNode).toList());
   }
 
   private Region createRecordNode(Record record) // done by ai for embedded view.
@@ -96,7 +97,12 @@ public class FriendDetailsViewController {
   }
 
   public void backPressed(ActionEvent actionEvent) {
-    viewHandler.openView("friendListView");
+    viewHandler.openView("friendListView", "browse");
   }
 
+  public void comparePressed(ActionEvent actionEvent)
+  {
+    compareFriendsViewState.setFriend1(friendState.getSelectedFriend());
+    viewHandler.openView("friendListView", "chooseToCompareWith");
+  }
 }

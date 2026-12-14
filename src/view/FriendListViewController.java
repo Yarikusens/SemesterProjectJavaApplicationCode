@@ -9,6 +9,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Region;
 import model.CollectionModel;
+import model.ContentUnit;
 import model.Friend;
 
 public class FriendListViewController
@@ -21,35 +22,56 @@ public class FriendListViewController
   private ViewHandler viewHandler;
   private CollectionModel model;
   private FriendViewState state;
+  private CompareFriendsViewState compareFriendsViewState;
   private FriendListViewModel viewModel;
+  private String purpose;
 
-  public void init(ViewHandler viewHandler, CollectionModel model, Region root, FriendViewState state )
+  public void init(ViewHandler viewHandler, CollectionModel model, Region root, FriendViewState state, CompareFriendsViewState compareFriendsViewState)
   {
     this.viewHandler = viewHandler;
     this.model = model;
     this.root = root;
     this.viewModel = new FriendListViewModel(model);
     this.state = state;
+    this.compareFriendsViewState = compareFriendsViewState;
+    this.purpose = "browse";
+
     nameColumn.setCellValueFactory(cellData -> cellData.getValue().getName());
     numberOfContentColumn.setCellValueFactory(cellData -> cellData.getValue().getNumberOfContent());
     friendTable.setItems(viewModel.getList());
-    this.addListenerForRowItems();
-    this.reset();
-  }
 
-  private void addListenerForRowItems()
-  {
     friendTable.setRowFactory(tableView -> {
       TableRow<FriendViewModel> row = new TableRow<>();
       row.setOnMouseClicked(event -> {
         if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2 && !row.isEmpty())
         {
-          state.setSelectedFriend(row.getItem().getFriend());
-          viewHandler.openView("friendDetailsView");
+          this.rowDoubleClicked(row.getItem().getFriend());
         }
       });
       return row;
     });
+
+    this.reset();
+  }
+
+  public void setPurpose(String purpose)
+  {
+    this.purpose = purpose;
+    reset();
+  }
+
+  private void rowDoubleClicked(Friend friend)
+  {
+    if (purpose.equals("browse"))
+    {
+      state.setSelectedFriend(friend);
+      viewHandler.openView("friendDetailsView");
+    }
+    else if (purpose.equals("chooseToCompareWith"))
+    {
+      compareFriendsViewState.setFriend2(friend);
+      viewHandler.openView("compareFriendsView");
+    }
   }
 
 public void reset()

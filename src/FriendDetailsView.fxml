@@ -31,21 +31,30 @@
                     <children>
                         <HBox alignment="TOP_RIGHT" prefHeight="19.0" prefWidth="258.0">
                             <children>
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#removeFriendPressed" text="Delete friend">
-                           <HBox.margin>
-                              <Insets right="10.0" />
-                           </HBox.margin>
-                        </Button>
-                                <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editUsernamePressed" text="Edit name">
-                                    <HBox.margin>
-                                        <Insets />
-                                    </HBox.margin>
-                                </Button>
-                                <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#addRecordPressed" prefHeight="26.0" prefWidth="84.0" text="Add record" textAlignment="CENTER">
-                                    <HBox.margin>
-                                        <Insets left="10.0" />
-                                    </HBox.margin>
-                                </Button>
+                        <HBox alignment="BOTTOM_LEFT" prefHeight="26.0" prefWidth="1920.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#comparePressed" text="Compare to other friend" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="1920.0">
+                           <children>
+                              <Button alignment="CENTER" mnemonicParsing="false" onAction="#removeFriendPressed" text="Delete friend">
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </Button>
+                                      <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editUsernamePressed" text="Edit name">
+                                          <HBox.margin>
+                                              <Insets />
+                                          </HBox.margin>
+                                      </Button>
+                                      <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#addRecordPressed" prefHeight="26.0" prefWidth="84.0" text="Add record" textAlignment="CENTER">
+                                          <HBox.margin>
+                                              <Insets left="10.0" />
+                                          </HBox.margin>
+                                      </Button>
+                           </children>
+                        </HBox>
                             </children>
                             <VBox.margin>
                                 <Insets bottom="5.0" top="5.0" />

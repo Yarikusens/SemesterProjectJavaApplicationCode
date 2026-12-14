@@ -32,6 +32,35 @@
             ],
             "class-type": "Musical"
           }
+        },
+        {
+          "review": "Not my type of humor",
+          "rating": 3,
+          "watchDate": {
+            "day": 13,
+            "month": 12,
+            "year": 2026
+          },
+          "contentUnit": {
+            "numberOfSeasons": 0,
+            "title": "Rick and Morty",
+            "author": "Unknown",
+            "productionDate": {
+              "day": 16,
+              "month": 1,
+              "year": 2019
+            },
+            "genres": [
+              "COMEDY",
+              "FANTASY",
+              "ADVENTURE"
+            ],
+            "ratings": [
+              10,
+              3
+            ],
+            "class-type": "Series"
+          }
         }
       ]
     },
@@ -61,7 +90,8 @@
               "ADVENTURE"
             ],
             "ratings": [
-              10
+              10,
+              3
             ],
             "class-type": "Series"
           }

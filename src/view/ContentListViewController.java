@@ -84,46 +84,6 @@ public class ContentListViewController
     }
   }
 
-  private void addListenerToOpenDetails() // done by ai. If you double click a content unit in the list, its detailsView is opened
-  {
-    removeListener();
-    contentTable.setRowFactory(tableView -> {
-      TableRow<ContentUnitViewModel> row = new TableRow<>();
-      row.setOnMouseClicked(event -> {
-        if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2 && !row.isEmpty())
-        {
-          state.setSelectedContentUnit(row.getItem().getContentUnit());
-          viewHandler.openView("contentUnitDetailsView");
-        }
-      });
-      return row;
-    });
-  }
-
-  private void addListenerToChooseForRecord() // done by ai. If you double click a content unit in the list, it is chosen for adding record
-  {
-    removeListener();
-    contentTable.setRowFactory(tableView -> {
-      TableRow<ContentUnitViewModel> row = new TableRow<>();
-      row.setOnMouseClicked(event -> {
-        if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2 && !row.isEmpty())
-        {
-          recordViewState.setSelectedContentUnit(row.getItem().getContentUnit());
-          if (purpose.equals("chooseContentUnitForRecordToAdd"))
-            viewHandler.openView("addRecordView", "contentUnitIsChosenToAdd");
-          else if (purpose.equals("chooseContentUnitForRecordToEdit"))
-            viewHandler.openView("addRecordView", "contentUnitIsChosenToEdit");
-        }
-      });
-      return row;
-    });
-  }
-
-  private void removeListener()
-  {
-    contentTable.setRowFactory(null);
-  }
-
   public void reset()
   {
     searchField.setText("");
@@ -142,7 +102,7 @@ public class ContentListViewController
 
   public void friendListPressed(MouseEvent mouseEvent)
   {
-    viewHandler.openView("friendListView");
+    viewHandler.openView("friendListView", "browse");
   }
 
   public void searchPressed(ActionEvent actionEvent)
