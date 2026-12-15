@@ -36,7 +36,7 @@ class CollectionModelTest
     CollectionModel model = new CollectionModelManager(null, null);
     model.registerFriend(new Friend("Yaroslav"));
 
-    assertDoesNotThrow(() -> model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Yaroslav"));
+    assertDoesNotThrow(() -> model.registerRecordToFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Yaroslav"));
     assertEquals(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), model.getCollection().getAllFriends().getFriend(0).getRecord(0));
   }
 
@@ -44,10 +44,10 @@ class CollectionModelTest
   {
     CollectionModel model = new CollectionModelManager(null, null);
     model.registerFriend(new Friend("Yaroslav"));
-    model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Yaroslav");
+    model.registerRecordToFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Yaroslav");
 
     assertDoesNotThrow(() -> model.editFriend(new Friend("Yaroslav"), new Friend("Vladislav")));
-    assertEquals("Vladislav", model.getCollection().getAllFriends().getFriend(0).getUsername());
+    assertEquals("Vladislav", model.getCollection().getAllFriends().getFriend(0).getName());
   }
 
   @Test void editContentUnitTest()
@@ -64,7 +64,7 @@ class CollectionModelTest
   {
     CollectionModel model = new CollectionModelManager(null, null);
     model.registerFriend(new Friend("Bob"));
-    model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
+    model.registerRecordToFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
 
     assertDoesNotThrow(() -> model.editRecordOnFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")),
         new Record("AMAZING TITLE!", 5, new Date(10,5,2020), new Book("Hobbit")),
@@ -95,7 +95,7 @@ class CollectionModelTest
 
     model.registerContentUnit(new Book("Hobbit"));
     model.registerFriend(new Friend("Bob"));
-    model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
+    model.registerRecordToFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
     assertThrows(IllegalArgumentException.class, () -> model.removeContentUnit(new Book("Hobbit")));
   }
 
@@ -104,7 +104,7 @@ class CollectionModelTest
     CollectionModel model = new CollectionModelManager(null, null);
 
     model.registerFriend(new Friend("Bob"));
-    model.registerRecordToAFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
+    model.registerRecordToFriend(new Record("Nice songs!", 5, new Date(10,5,2020), new Book("Hobbit")), "Bob");
     assertEquals(1, model.getCollection().getAllFriends().getFriendByName("Bob").getRecords().size());
 
 
@@ -127,8 +127,8 @@ class CollectionModelTest
     model.registerContentUnit(hobbit);
     model.registerContentUnit(harryPotter);
     model.registerFriend(new Friend("Bob"));
-    model.registerRecordToAFriend(record1, "Bob");
-    model.registerRecordToAFriend(record2, "Bob");
+    model.registerRecordToFriend(record1, "Bob");
+    model.registerRecordToFriend(record2, "Bob");
 
     model.saveData();
 

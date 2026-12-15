@@ -108,9 +108,9 @@ class DateTest
   @Test void nowTest()
   {
     java.util.Date today = new java.util.Date();
-    assertEquals(today.getDate(), Date.now().getDay());
-    assertEquals(today.getMonth() + 1, Date.now().getMonth());
-    assertEquals(today.getYear() + 1900, Date.now().getYear());
+    assertEquals(today.getDate(), Date.today().getDay());
+    assertEquals(today.getMonth() + 1, Date.today().getMonth());
+    assertEquals(today.getYear() + 1900, Date.today().getYear());
   }
 
   @Test void equalsTest()

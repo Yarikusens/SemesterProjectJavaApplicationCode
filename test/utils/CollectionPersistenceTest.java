@@ -4,7 +4,6 @@ import model.*;
 import model.Record;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -48,8 +47,8 @@ class CollectionPersistenceTest {
     model.registerContentUnit(hobbit);
     model.registerContentUnit(harryPotter);
     model.registerFriend(new Friend("Bob"));
-    model.registerRecordToAFriend(record1, "Bob");
-    model.registerRecordToAFriend(record2, "Bob");
+    model.registerRecordToFriend(record1, "Bob");
+    model.registerRecordToFriend(record2, "Bob");
     return model;
   }
 
@@ -84,9 +83,9 @@ class CollectionPersistenceTest {
     Record record2 = new Record("Rick: Listen, Morty, I hate to break it to you, but what people call \"love\" is just a chemical reaction that compels animals to breed. It hits hard, Morty, then it slowly fades, leaving you stranded in a failing marriage. I did it. Your parents are gonna do it", 10, new Date(11,11,2022), series1);
     Record record3 = new Record("Cool! ", 9, new Date(16, 11, 2025), film1);
 
-    model.registerRecordToAFriend(record1, "Lynx");
-    model.registerRecordToAFriend(record2, "Yaro");
-    model.registerRecordToAFriend(record3, "Avely");
+    model.registerRecordToFriend(record1, "Lynx");
+    model.registerRecordToFriend(record2, "Yaro");
+    model.registerRecordToFriend(record3, "Avely");
 
     JsonFileCollectionPersistence persistence = new JsonFileCollectionPersistence("SemesterProjectJavaApplicationCode/test/utils/test2/friends.json", "SemesterProjectJavaApplicationCode/test/utils/test2/contentUnits.json");
     persistence.save(model.getCollection().getAllFriends(), model.getCollection().getAllContentUnits());

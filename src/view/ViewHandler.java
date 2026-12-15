@@ -44,7 +44,7 @@ public class ViewHandler {
         switch(id) {
           case "friendDetailsView":
             root = loadFriendDetailsView("/FriendDetailsView.fxml");
-            title = "Friend Details";
+            title = "Friend details";
             break;
           case "contentUnitListView" :
             root = loadContentUnitListView("/ContentListView.fxml", "browse");
@@ -52,15 +52,15 @@ public class ViewHandler {
             break;
           case "friendListView":
             root = loadFriendListView("/FriendListView.fxml", "browse");
-            title = "Choose friend";
+            title = "Friends";
             break;
           case "contentUnitDetailsView":
             root = loadContentUnitDetailsView("/ContentUnitDetailsView.fxml");
-            title = "Content Details";
+            title = "Content details";
             break;
           case "compareFriendsView":
             root = loadCompareFriendsView("/CompareFriendsView.fxml");
-            title = "Content Details";
+            title = "Compare friends";
             break;
 
           default:
@@ -94,11 +94,11 @@ public class ViewHandler {
         break;
       case "contentUnitListView":
         root = loadContentUnitListView("/ContentListView.fxml", purpose);
-        title = "Choose content";
+        title = purpose.equals("browse") ? "Content" : "Choose content";
         break;
       case "friendListView":
         root = loadFriendListView("/FriendListView.fxml", purpose);
-        title = "Choose friend";
+        title = purpose.equals("browse") ? "Friends" : "Choose friend";
         break;
       default:
         root = null;

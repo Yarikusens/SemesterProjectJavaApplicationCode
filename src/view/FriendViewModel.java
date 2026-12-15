@@ -15,7 +15,7 @@ public class FriendViewModel
   public FriendViewModel(Friend friend)
   {
     this.friend = friend;
-    this.name = new SimpleStringProperty(friend.getUsername());
+    this.name = new SimpleStringProperty(friend.getName());
     this.numberOfContent = new SimpleIntegerProperty(friend.getRecords().size());
   }
 
@@ -32,10 +32,5 @@ public class FriendViewModel
   public Friend getFriend()
   {
     return friend;
-  }
-
-  public void setFriend(Friend friend)
-  {
-    this.friend = friend;
   }
 }

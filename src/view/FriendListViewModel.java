@@ -3,7 +3,6 @@ package view;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.CollectionModel;
-import model.ContentUnit;
 import model.Friend;
 
 import java.util.ArrayList;
@@ -13,13 +12,11 @@ public class FriendListViewModel
 {
   private CollectionModel model;
   private ObservableList<FriendViewModel> displayedList;
-  private List<Friend> listOfAll;
 
   public FriendListViewModel(CollectionModel model)
   {
     this.model= model;
     this.displayedList = FXCollections.observableArrayList();
-    this.listOfAll = model.getCollection().getAllFriends().getFriends();
   }
 
   public ObservableList<FriendViewModel> getList()
@@ -42,7 +39,7 @@ public class FriendListViewModel
     ArrayList<FriendViewModel> newItems = new ArrayList<>();
     for (Friend friend : model.getCollection().getAllFriends().getFriends())
     {
-      if (friend.getUsername().contains(prompt))
+      if (friend.getName().contains(prompt))
         newItems.add(new FriendViewModel(friend));
     }
     displayedList.setAll(newItems);

@@ -55,7 +55,7 @@ public class CollectionModelManager implements CollectionModel
     collection.getAllContentUnits().addContentUnit(contentUnit);
   }
 
-  public void registerRecordToAFriend(Record record, String friendName)
+  public void registerRecordToFriend(Record record, String friendName)
   {
     collection.getAllFriends().getFriendByName(friendName).addRecord(record);
   }

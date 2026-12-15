@@ -32,7 +32,7 @@ public class FriendList
       throw new IllegalArgumentException("FriendName cannot be null or blank!");
 
     for (Friend friendOnStep : friends)
-      if (friendOnStep.getUsername().equals(friendName))
+      if (friendOnStep.getName().equals(friendName))
         return friendOnStep;
 
     throw new IllegalArgumentException("Friend is not found!");
@@ -49,7 +49,7 @@ public class FriendList
       throw new IllegalArgumentException("Friend cannot be null!");
     }
     for (Friend friendInList : friends)
-      if (friendInList.getUsername().equals(friend.getUsername()))
+      if (friendInList.getName().equals(friend.getName()))
         throw new IllegalArgumentException("Name has to be unique!");
     friends.add(friend);
   }
@@ -79,10 +79,10 @@ public class FriendList
     Friend friendToEdit = null;
     for (Friend friendInList : friends)
     {
-      if (friendInList.getUsername().equals(oldVersion.getUsername()))
+      if (friendInList.getName().equals(oldVersion.getName()))
         friendToEdit = friendInList;
 
-      if ((!friendInList.equals(oldVersion)) && friendInList.getUsername().equals(newVersion.getUsername()))
+      if ((!friendInList.equals(oldVersion)) && friendInList.getName().equals(newVersion.getName()))
         throw new IllegalArgumentException("Name has to be unique!");
     }
 

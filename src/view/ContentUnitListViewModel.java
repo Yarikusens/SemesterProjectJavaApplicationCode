@@ -14,13 +14,11 @@ public class ContentUnitListViewModel
   private CollectionModel model;
 
   private ObservableList<ContentUnitViewModel> displayedList;
-  private List<ContentUnit> listOfAll;
 
   public ContentUnitListViewModel(CollectionModel model)
   {
     this.model = model;
     this.displayedList = FXCollections.observableArrayList();
-    this.listOfAll = model.getCollection().getAllContentUnits().getContentUnits();
     update();
   }
 

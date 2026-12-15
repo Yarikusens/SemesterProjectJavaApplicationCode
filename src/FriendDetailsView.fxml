@@ -43,7 +43,7 @@
                                     <Insets right="10.0" />
                                  </HBox.margin>
                               </Button>
-                                      <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editUsernamePressed" text="Edit name">
+                                      <Button alignment="CENTER" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#editNamePressed" text="Edit name">
                                           <HBox.margin>
                                               <Insets />
                                           </HBox.margin>

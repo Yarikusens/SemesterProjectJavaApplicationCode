@@ -6,7 +6,7 @@ public interface CollectionModel
 
   void registerContentUnit(ContentUnit contentUnit);
 
-  void registerRecordToAFriend(Record record, String friendName);
+  void registerRecordToFriend(Record record, String friendName);
 
   void editFriend(Friend oldVersion, Friend newVersion);
 

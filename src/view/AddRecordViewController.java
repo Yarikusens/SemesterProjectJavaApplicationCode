@@ -8,12 +8,10 @@ import javafx.scene.text.Text;
 import model.*;
 import model.Record;
 
-import java.util.ArrayList;
-
 public class AddRecordViewController
 {
-  @FXML private TextField watchDateField;
   @FXML private Label headerLabel;
+  @FXML private TextField watchDateField;
   @FXML private TextField ratingField;
   @FXML private TextArea reviewField;
   @FXML private Text displayContent;
@@ -46,17 +44,17 @@ public class AddRecordViewController
     }
     else if (purpose.equals("contentUnitIsChosenToEdit"))
     {
-      watchDateField.setText(state.getEnteredValuesToAdd()[0]);
-      ratingField.setText(state.getEnteredValuesToAdd()[1]);
-      reviewField.setText(state.getEnteredValuesToAdd()[2]);
+      watchDateField.setText(state.getEnteredValues()[0]);
+      ratingField.setText(state.getEnteredValues()[1]);
+      reviewField.setText(state.getEnteredValues()[2]);
       displayContent.setText(state.getSelectedContentUnit().getTitle());
       errorLabel.setText("");
     }
     else if (purpose.equals("contentUnitIsChosenToAdd"))
     {
-      watchDateField.setText(state.getEnteredValuesToAdd()[0]);
-      ratingField.setText(state.getEnteredValuesToAdd()[1]);
-      reviewField.setText(state.getEnteredValuesToAdd()[2]);
+      watchDateField.setText(state.getEnteredValues()[0]);
+      ratingField.setText(state.getEnteredValues()[1]);
+      reviewField.setText(state.getEnteredValues()[2]);
       displayContent.setText(state.getSelectedContentUnit().getTitle());
       errorLabel.setText("");
     }
@@ -93,7 +91,7 @@ public class AddRecordViewController
       Date watchDate = getSelectedWatchDate();
 
       if (purpose.equals("add") || purpose.equals("contentUnitIsChosenToAdd"))
-        model.registerRecordToAFriend(new Record(review, rating, watchDate, state.getSelectedContentUnit()), state.getSelectedFriendName());
+        model.registerRecordToFriend(new Record(review, rating, watchDate, state.getSelectedContentUnit()), state.getSelectedFriendName());
       else if (purpose.equals("edit") || purpose.equals("contentUnitIsChosenToEdit"))
         model.editRecordOnFriend(state.getSelectedRecord(), new Record(review, rating, watchDate, state.getSelectedContentUnit()), state.getSelectedFriendName());
 
@@ -138,6 +136,6 @@ public class AddRecordViewController
 
   public void setWatchDateTodayPressed(ActionEvent actionEvent)
   {
-    watchDateField.setText(Date.now().toString());
+    watchDateField.setText(Date.today().toString());
   }
 }

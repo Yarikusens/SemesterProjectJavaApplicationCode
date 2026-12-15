@@ -1,7 +1,7 @@
 {
   "friends": [
     {
-      "username": "Lynx",
+      "name": "Lynx",
       "records": [
         {
           "review": "Nice songs!",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "username": "Yaro",
+      "name": "Yaro",
       "records": [
         {
           "review": "Rick: Listen, Morty, I hate to break it to you, but what people call \"love\" is just a chemical reaction that compels animals to breed. It hits hard, Morty, then it slowly fades, leaving you stranded in a failing marriage. I did it. Your parents are gonna do it",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "username": "Avely",
+      "name": "Avely",
       "records": [
         {
           "review": "Cool! ",

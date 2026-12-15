@@ -20,7 +20,6 @@ public class FriendListViewController
   @FXML private TableColumn<FriendViewModel, Number> numberOfContentColumn;
   private Region root;
   private ViewHandler viewHandler;
-  private CollectionModel model;
   private FriendViewState state;
   private CompareFriendsViewState compareFriendsViewState;
   private FriendListViewModel viewModel;
@@ -29,7 +28,6 @@ public class FriendListViewController
   public void init(ViewHandler viewHandler, CollectionModel model, Region root, FriendViewState state, CompareFriendsViewState compareFriendsViewState)
   {
     this.viewHandler = viewHandler;
-    this.model = model;
     this.root = root;
     this.viewModel = new FriendListViewModel(model);
     this.state = state;
@@ -85,7 +83,7 @@ public void reset()
     return root;
   }
 
-  public void addPressed()
+  public void addPressed(ActionEvent actionEvent)
   {
     viewHandler.openView("addFriendView", "add");
   }

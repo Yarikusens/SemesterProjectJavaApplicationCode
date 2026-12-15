@@ -1,7 +1,7 @@
 {
   "friends": [
     {
-      "username": "Bob",
+      "name": "Bob",
       "records": [
         {
           "review": "Nice songs!",

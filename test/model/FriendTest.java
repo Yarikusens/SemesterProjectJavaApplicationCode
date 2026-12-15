@@ -9,11 +9,11 @@ class FriendTest
   @Test void setUsernameTest()
   {
     Friend friend = new Friend("Vladislav");
-    assertDoesNotThrow(() -> friend.setUsername("Yaroslav"));
-    assertEquals("Yaroslav", friend.getUsername());
-    assertThrows(IllegalArgumentException.class, () -> friend.setUsername(null));
-    assertThrows(IllegalArgumentException.class, () -> friend.setUsername(""));
-    assertThrows(IllegalArgumentException.class, () -> friend.setUsername(" "));
+    assertDoesNotThrow(() -> friend.setName("Yaroslav"));
+    assertEquals("Yaroslav", friend.getName());
+    assertThrows(IllegalArgumentException.class, () -> friend.setName(null));
+    assertThrows(IllegalArgumentException.class, () -> friend.setName(""));
+    assertThrows(IllegalArgumentException.class, () -> friend.setName(" "));
   }
 
   @Test void editTest()
@@ -24,7 +24,7 @@ class FriendTest
     assertThrows(IllegalArgumentException.class, () -> friend1.edit(null));
 
     assertDoesNotThrow(() -> friend1.edit(friend2));
-    assertEquals("Vladislav", friend1.getUsername());
+    assertEquals("Vladislav", friend1.getName());
   }
 
   @Test void getRecordTest()

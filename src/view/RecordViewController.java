@@ -55,16 +55,13 @@ public class RecordViewController
 
   public void removeRecordPressed(ActionEvent actionEvent)
   {
-    ButtonType removeButton = new ButtonType("Remove", ButtonBar.ButtonData.OK_DONE);
-    Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to remove "
-        + "the record? They will be permanently deleted.", removeButton, ButtonType.CANCEL);
-    alert.setTitle("Confirm removal");
-    alert.setHeaderText(null);
-    alert.initOwner(root.getScene().getWindow());
-
+    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+    alert.setTitle("Confirmation");
+    alert.setHeaderText ("Are you sure you want to remove "
+        + "the record? It will be permanently deleted.");
     Optional<ButtonType> result = alert.showAndWait();
 
-    if (result.isPresent() && result.get() == removeButton)
+    if (result.isPresent() && (result.get() == ButtonType.OK))
     {
       model.removeRecordOnFriend(displayedRecord, recordViewState.getSelectedFriendName());
       recordViewState.setSelectedRecord(null);

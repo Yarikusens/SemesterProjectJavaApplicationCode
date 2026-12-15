@@ -7,12 +7,13 @@ public class RecordViewState {
   private Record selectedRecord;
   private String selectedFriendName;
   private ContentUnit selectedContentUnit;
-  private String[] enteredValuesToAdd;
+  private String[] enteredValues;
 
   public RecordViewState() {
     this.selectedRecord = null;
     this.selectedFriendName = "";
-    selectedContentUnit = null;
+    this.selectedContentUnit = null;
+    this.enteredValues = null;
   }
 
   public void setSelectedRecord(Record record) {
@@ -30,7 +31,7 @@ public class RecordViewState {
 
   public void setEnteredValuesToAdd(String[] values)
   {
-    this.enteredValuesToAdd = values;
+    this.enteredValues = values;
   }
 
   public Record getSelectedRecord() {
@@ -46,8 +47,8 @@ public class RecordViewState {
     return selectedContentUnit;
   }
 
-  public String[] getEnteredValuesToAdd()
+  public String[] getEnteredValues()
   {
-    return enteredValuesToAdd;
+    return enteredValues;
   }
 }

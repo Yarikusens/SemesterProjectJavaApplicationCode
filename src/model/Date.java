@@ -10,11 +10,6 @@ public class Date
 
   public Date(int day, int month, int year)
   {
-    set(day, month, year);
-  }
-
-  public void set(int day, int month, int year)
-  {
     if (year <= 0)
       throw new IllegalArgumentException("Year must be positive!");
 
@@ -57,16 +52,16 @@ public class Date
     return year;
   }
 
+  public static Date today()
+  {
+    LocalDate today = LocalDate.now();
+    return new Date(today.getDayOfMonth(), today.getMonthValue(), today.getYear());
+  }
+
   @Override
   public String toString()
   {
     return String.format("%02d.%02d.%d", day, month, year);
-  }
-
-  public static Date now()
-  {
-    LocalDate today = LocalDate.now();
-    return new Date(today.getDayOfMonth(), today.getMonthValue(), today.getYear());
   }
 
   @Override

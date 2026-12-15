@@ -9,7 +9,7 @@ import model.Friend;
   public class AddFriendViewController
   {
     @FXML private Label headerLabel;
-    @FXML private TextField usernameField;
+    @FXML private TextField nameField;
     @FXML private Label errorLabel;
 
     private Region root;
@@ -30,14 +30,14 @@ import model.Friend;
       if (purpose.equals("edit"))
       {
         headerLabel.setText("Edit friend");
-        usernameField.setText(state.getSelectedFriend().getUsername());
+        nameField.setText(state.getSelectedFriend().getName());
       }
     }
 
     public void reset()
     {
       headerLabel.setText("Add friend");
-      usernameField.setText("");
+      nameField.setText("");
       errorLabel.setText("");
     }
 
@@ -50,7 +50,7 @@ import model.Friend;
     {
       try
       {
-        Friend friend = new Friend(usernameField.getText().trim());
+        Friend friend = new Friend(nameField.getText().trim());
 
         if (purpose.equals("add"))
           model.registerFriend(friend);

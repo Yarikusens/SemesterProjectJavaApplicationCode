@@ -29,7 +29,7 @@
                   <Insets left="10.0" />
                </HBox.margin>
             </Label>
-                    <TextField fx:id="usernameField" prefHeight="26.0" prefWidth="1920.0">
+                    <TextField fx:id="nameField" prefHeight="26.0" prefWidth="1920.0">
                         <HBox.margin>
                             <Insets right="10.0" />
                         </HBox.margin>

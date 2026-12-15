@@ -5,27 +5,27 @@ import java.util.List;
 
 public class Friend
 {
-  private String username;
+  private String name;
   private ArrayList<Record> records;
 
-  public Friend(String username)
+  public Friend(String name)
   {
-    setUsername(username);
+    setName(name);
     this.records = new ArrayList<Record>();
   }
 
-  public String getUsername()
+  public String getName()
   {
-    return username;
+    return name;
   }
 
-  public void setUsername(String username)
+  public void setName(String name)
   {
-    if(username==null || username.isBlank())
+    if(name==null || name.isBlank())
     {
       throw new IllegalArgumentException("Name can not be null or blank");
     }
-    this.username = username;
+    this.name = name;
   }
 
   public List<Record> getRecords()
@@ -78,14 +78,14 @@ public class Friend
     if(newVersion==null){
       throw new IllegalArgumentException("newVersion cannot be null.");
     }
-    setUsername(newVersion.getUsername());
+    setName(newVersion.getName());
   }
 
   @Override
   public boolean equals(Object obj)
   {
     if (obj instanceof Friend other)
-      return this.username.equals(other.username) && this.records.equals(other.records);
+      return this.name.equals(other.name) && this.records.equals(other.records);
     return false;
   }
 }

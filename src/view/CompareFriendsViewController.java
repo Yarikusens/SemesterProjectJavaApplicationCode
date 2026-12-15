@@ -34,8 +34,8 @@ public class CompareFriendsViewController
     Friend friend1 = state.getFriend1();
     Friend friend2 = state.getFriend2();
 
-    name1Label.setText(friend1.getUsername());
-    name2Label.setText(friend2.getUsername());
+    name1Label.setText(friend1.getName());
+    name2Label.setText(friend2.getName());
 
     contentVBox1.getChildren().clear();
     contentVBox2.getChildren().clear();
