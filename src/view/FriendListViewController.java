@@ -12,6 +12,8 @@ import model.CollectionModel;
 import model.ContentUnit;
 import model.Friend;
 
+import java.util.Optional;
+
 public class FriendListViewController
 {
   @FXML private TextField searchField;
@@ -67,8 +69,18 @@ public class FriendListViewController
     }
     else if (purpose.equals("chooseToCompareWith"))
     {
-      compareFriendsViewState.setFriend2(friend);
-      viewHandler.openView("compareFriendsView");
+      if (compareFriendsViewState.getFriend1() == friend)
+      {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Alert");
+        alert.setHeaderText ("You chose the same friend!");
+        alert.showAndWait();
+      }
+      else
+      {
+        compareFriendsViewState.setFriend2(friend);
+        viewHandler.openView("compareFriendsView");
+      }
     }
   }
 
